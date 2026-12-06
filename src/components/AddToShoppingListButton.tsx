@@ -1,16 +1,9 @@
 "use client";
 
 import { useShoppingStore } from "@/store/useShoppingStore";
-import {
-  Copy,
-  Plus,
-  ShoppingBasket,
-  Trash2,
-  CheckCircle2,
-  Circle,
-} from "lucide-react";
+import { Plus, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 

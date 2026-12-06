@@ -31,7 +31,7 @@ export default function NotFound() {
         transition={{ duration: 0.8, delay: 0.2 }}
         className="mb-4 mt-8 text-3xl font-black md:text-5xl uppercase italic tracking-tight"
       >
-        Recipe Not Found
+        Page not found
       </motion.h3>
       <motion.p
         initial={{ opacity: 0, y: 20 }}
@@ -39,8 +39,8 @@ export default function NotFound() {
         transition={{ duration: 0.8, delay: 0.4 }}
         className="mb-12 max-w-md text-lg text-zinc-400"
       >
-        The dish you are looking for seems to have been eaten or does not exist
-        in our cookbook.
+        This page seems to have been eaten. It may have moved, or the recipe or
+        place no longer exists.
       </motion.p>
 
       <motion.div
