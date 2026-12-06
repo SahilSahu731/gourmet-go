@@ -135,7 +135,11 @@ export const recipe = pgTable(
   {
     id: serial("id").primaryKey(),
     mealdbId: text("mealdb_id").unique(),
+    /** Set for GourmetGo's own simple meals (no TheMealDB id). */
+    slug: text("slug").unique(),
     name: text("name").notNull(),
+    /** Prep time when known. */
+    minutes: smallint("minutes"),
     category: text("category"),
     cuisine: text("cuisine"),
     image: text("image"),

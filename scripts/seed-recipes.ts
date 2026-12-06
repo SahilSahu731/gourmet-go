@@ -15,6 +15,7 @@ import {
   type IngredientTable,
 } from "../src/lib/nutrition/compute";
 import { classifyDiet } from "../src/lib/nutrition/diet";
+import { SIMPLE_MEALS } from "../src/data/simple-meals";
 
 interface MealDbMeal {
   idMeal: string;
@@ -126,7 +127,50 @@ async function main() {
     saved++;
     if (saved % 50 === 0) process.stdout.write(`\r  saved ${saved}/${meals.length}`);
   }
-  console.log(`\r✔ Saved ${saved} recipes`);
+  console.log(`\r✔ Saved ${saved} TheMealDB recipes`);
+
+  console.log("→ Saving GourmetGo simple meals");
+  for (const meal of SIMPLE_MEALS) {
+    const n = computeRecipeNutrition(meal.ingredients, table as IngredientTable);
+    const values = {
+      slug: meal.slug,
+      name: meal.name,
+      category: meal.category,
+      cuisine: null,
+      image: null,
+      instructions: meal.steps.join("\n"),
+      youtube: null,
+      tags: ["quick"],
+      minutes: meal.minutes,
+      diet: classifyDiet(meal.ingredients.map((i) => i.name), null),
+      servings: 1,
+      kcal: round1(n.total.kcal),
+      protein: round1(n.total.protein),
+      carbs: round1(n.total.carbs),
+      fat: round1(n.total.fat),
+      fiber: round1(n.total.fiber),
+      nutritionCoverage: Math.round(n.coverage * 100) / 100,
+    };
+    await db.transaction(async (tx) => {
+      const [row] = await tx
+        .insert(recipe)
+        .values(values)
+        .onConflictDoUpdate({ target: recipe.slug, set: values })
+        .returning({ id: recipe.id });
+      await tx.delete(recipeIngredient).where(sql`${recipeIngredient.recipeId} = ${row.id}`);
+      await tx.insert(recipeIngredient).values(
+        n.ingredients.map((ing, position) => ({
+          recipeId: row.id,
+          position,
+          name: ing.name,
+          measure: ing.measure,
+          grams: ing.grams === null ? null : round1(ing.grams),
+          ingredientKey: ing.key,
+        })),
+      );
+    });
+    console.log(`  ${meal.name}: ${Math.round(n.total.kcal)} kcal, ${Math.round(n.total.protein)}g protein, coverage ${Math.round(n.coverage * 100)}%`);
+  }
   process.exit(0);
 }
 
