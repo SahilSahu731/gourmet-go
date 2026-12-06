@@ -108,9 +108,9 @@ export default function ExploreView({
   const addHref = `/places/new?lat=${location.lat}&lng=${location.lng}`;
 
   return (
-    <div className="flex h-[calc(100dvh-5rem)] flex-col pt-20 lg:flex-row">
+    <div className="flex flex-col pt-20 lg:h-[calc(100dvh-5rem)] lg:flex-row">
       {/* List */}
-      <section className="order-2 flex min-h-0 flex-1 flex-col border-white/10 lg:order-1 lg:max-w-md lg:border-r">
+      <section className="order-2 flex flex-col border-white/10 lg:order-1 lg:min-h-0 lg:max-w-md lg:flex-1 lg:border-r">
         <div className="space-y-3 border-b border-white/10 p-4">
           <div className="flex items-center justify-between gap-2">
             <button
@@ -175,7 +175,7 @@ export default function ExploreView({
           </div>
         )}
 
-        <ul ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto p-4">
+        <ul ref={listRef} className="space-y-2 p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
           {loading && places.length === 0 && (
             <li className="flex items-center justify-center gap-2 py-10 text-zinc-400">
               <Loader2 className="h-4 w-4 animate-spin" /> Finding food spots…

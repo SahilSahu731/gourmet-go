@@ -84,9 +84,11 @@ async function plannerInput(p: Profile, date: string, seed: number): Promise<Pla
 
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
-async function writePlan(planId: string, meals: PlannedMeal[]) {
-  await db.delete(mealPlanItem).where(eq(mealPlanItem.planId, planId));
-  await db.insert(mealPlanItem).values(
+type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+async function writePlan(tx: Tx, planId: string, meals: PlannedMeal[]) {
+  await tx.delete(mealPlanItem).where(eq(mealPlanItem.planId, planId));
+  await tx.insert(mealPlanItem).values(
     meals.map((m, position) => ({
       planId,
       position,
@@ -114,14 +116,19 @@ export async function getOrCreatePlan(p: Profile, date: string) {
   if (!plan) {
     const seed = newSeed();
     const meals = planDay(await plannerInput(p, date, seed));
-    const inserted = await db
-      .insert(mealPlan)
-      .values({ userId: p.userId, date, seed })
-      .onConflictDoNothing()
-      .returning();
-    if (inserted.length) {
-      plan = inserted[0];
-      await writePlan(plan.id, meals);
+    // Plan row and its meals become visible together, so a parallel request
+    // never sees an empty plan. A concurrent insert waits on the unique index.
+    const created = await db.transaction(async (tx) => {
+      const inserted = await tx
+        .insert(mealPlan)
+        .values({ userId: p.userId, date, seed })
+        .onConflictDoNothing()
+        .returning();
+      if (inserted.length) await writePlan(tx, inserted[0].id, meals);
+      return inserted[0];
+    });
+    if (created) {
+      plan = created;
     } else {
       // Another request created it at the same moment.
       [plan] = await db
@@ -165,8 +172,10 @@ export async function regeneratePlan(p: Profile, date: string) {
   const { plan } = await getOrCreatePlan(p, date);
   const seed = newSeed();
   const meals = planDay(await plannerInput(p, date, seed));
-  await db.update(mealPlan).set({ seed }).where(eq(mealPlan.id, plan.id));
-  await writePlan(plan.id, meals);
+  await db.transaction(async (tx) => {
+    await tx.update(mealPlan).set({ seed }).where(eq(mealPlan.id, plan.id));
+    await writePlan(tx, plan.id, meals);
+  });
 }
 
 /** Swap one meal for a different recipe, or toggle it between cook and eat-out. */

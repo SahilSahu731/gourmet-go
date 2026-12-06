@@ -1,36 +1,145 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GourmetGo
 
-## Getting Started
+**A personal diet plan that tells you what to cook, or where to eat nearby, with real nutrition numbers.**
 
-First, run the development server:
+You set your goal once (lose fat, eat better or build muscle) and every day you get a plan: calorie and protein
+targets split into meals, each one a recipe to cook or a nudge to eat out at a spot near you. Logging what you ate
+tracks your day *and* rates the dish, which builds an honest, local "what's actually good here" guide.
+
+It's useful from the first user: the plan, the recipes and the map of nearby food spots work with zero
+community data. Ratings and popular dishes grow as people log meals.
+
+## Features
+
+- **60-second onboarding** → daily calorie & macro targets (Mifflin-St Jeor, goal-adjusted, with safety floors)
+- **Daily meal plan**: picks recipes that hit each meal's calories and protein, scales portions, respects
+  vegan / vegetarian / pescatarian diets, avoids repeats, learns from your ratings. Swap a meal, switch it to
+  "eat out", or regenerate the day.
+- **800+ recipes with real nutrition** computed from USDA data for every ingredient, including messy measures
+  like `1 1/2 cups (360 ml)`, `3 400g cans` or `juice of 2`. Each recipe shows how much of it we could quantify.
+- **Food spots near you** from OpenStreetMap on a live map; search by dish, cuisine or name; sort by best rated,
+  trending or nearest. Anyone can add a missing place.
+- **Logging**: a recipe (with portion), a dish at a place, or anything else. Dishes are created per place
+  from logs; spelling variants are merged ("chicken momo" = "Chicken Momos").
+- **Community ranking**: Bayesian ratings (one rating per person per dish per day), recent-activity
+  "trending" score, distance.
+- **Today dashboard**: calorie ring, macro bars, plan, what you ate, streak.
+
+## Tech stack
+
+| | |
+|---|---|
+| Framework | **Next.js 16** (App Router, Server Components, Server Actions, Route Handlers): full-stack, no separate server |
+| Language | TypeScript, React 19 |
+| Database | **PostgreSQL** + **Drizzle ORM** (typed schema, SQL migrations) |
+| Auth | **Better Auth** (email + password, sessions in Postgres) |
+| UI | Tailwind CSS v4, shadcn/ui, Leaflet maps |
+| Validation | Zod |
+| Tests | Vitest: 86 unit tests for nutrition, planner, targets, geo and ranking |
+
+## How the interesting parts work
+
+**Nutrition engine** (`src/lib/nutrition`): a hand-curated, script-verified mapping of ~300 ingredients to
+USDA SR Legacy foods (`scripts/data/ingredient-sources.ts` → `src/data/ingredients.json`). A measure parser
+turns recipe text into quantities; USDA portion weights turn "1 medium onion" or "2 tbsp butter" into grams.
+Deep-frying oil is counted as partly absorbed. Every recipe stores a *coverage* score, so estimates are labelled
+honestly (`≈`) when some ingredients couldn't be quantified.
+
+**Planner** (`src/lib/plan/planner.ts`): pure, seeded and tested. It splits the day's targets across slots,
+filters recipes by diet and slot, scales portions (½×–2×) toward each slot's calories, and scores candidates on
+calorie error, protein shortfall, repetition and the user's own ratings. It picks randomly among the best few so
+plans vary. Plans are written in a transaction so parallel requests never see a half-written plan.
+
+**Places** (`src/lib/places`): OpenStreetMap restaurants, cafés and fast-food spots via the Overpass API, with
+failover across servers (and detection of "200 OK" error pages), cached per ~2 km area for a week. Ranking
+combines a Bayesian average of ratings, a decaying trending score and distance.
+
+## Getting started
+
+Requirements: Node 20+, Docker (for the local database).
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env
+```
+
+Set `BETTER_AUTH_SECRET` in `.env` to a random value (for example the output of `openssl rand -base64 32`).
+
+```bash
+docker compose up -d
+```
+
+```bash
+npm run db:migrate
+```
+
+```bash
+npm run db:seed
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000, create an account and complete onboarding.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`db:seed` downloads every TheMealDB recipe and computes nutrition (about 10 seconds). Re-running it is safe.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Scripts
 
-## Learn More
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / server |
+| `npm test` | Unit tests |
+| `npm run typecheck` / `npm run lint` | TypeScript / ESLint |
+| `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
+| `npm run db:migrate` | Apply migrations |
+| `npm run db:seed` | Import recipes + GourmetGo's own simple meals |
+| `npm run data:ingredients -- <folder>` | Rebuild `src/data/ingredients.json` from the unzipped [USDA SR Legacy CSV download](https://fdc.nal.usda.gov/download-datasets) |
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying (Vercel + Neon)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a Postgres database (e.g. [Neon](https://neon.tech) or Supabase) and copy its connection string.
+2. Run migrations and the seed against it from your machine:
+   `DATABASE_URL="<your url>" npm run db:migrate && DATABASE_URL="<your url>" npm run db:seed`
+3. Import the repo in Vercel and set the environment variables: `DATABASE_URL`, `BETTER_AUTH_SECRET`,
+   `BETTER_AUTH_URL` (your site URL), `MEALDB_API_KEY`, and optionally `NEXT_PUBLIC_TILE_URL`, `OVERPASS_URLS`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Data sources & licences
 
-## Deploy on Vercel
+- **Nutrition:** [USDA FoodData Central](https://fdc.nal.usda.gov/) (public domain).
+- **Recipes:** [TheMealDB](https://www.themealdb.com/). The key `1` is their *test* key for development; a
+  public launch needs their supporter key (`MEALDB_API_KEY`).
+- **Places & map:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), attribution
+  shown in the app. The public OSM tile server is fine for development but not for heavy production traffic: set
+  `NEXT_PUBLIC_TILE_URL` to a tile provider (e.g. MapTiler, Stadia) before launch.
+- **Locality search:** Nominatim (rate-limited to 1 request/second, cached).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Known limitations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Nutrition values are **estimates**, not medical advice. TheMealDB has no serving counts, so servings are
+  estimated from total energy.
+- Public Overpass servers are often busy. The app fails over between servers, caches results, and falls back
+  to places already saved, but a brand-new area may need a retry.
+- Place-dish nutrition comes from the first logger's estimate (closest recipe or manual entry).
+
+## Project structure
+
+```
+src/
+  app/            routes: today, log, recipes, explore, places, onboarding, profile, api/*
+  components/     UI (today, log, places, profile, recipes, shadcn/ui)
+  db/             Drizzle schema + client
+  data/           generated ingredient table, simple meals
+  lib/
+    nutrition/    measure parser, ingredient matching, nutrition, diet classifier
+    plan/         targets, planner, plan service
+    places/       OSM parsing, ranking, places service
+    log/          logging service, dish keys
+scripts/          migrate, seed recipes, build ingredient table
+docs/PLAN.md      product & build plan
+```

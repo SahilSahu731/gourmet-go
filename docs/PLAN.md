@@ -152,13 +152,13 @@ Old routes `/recipe/[id]`, `/search`, `/favorites` redirect to the new ones.
 
 ## 6. Build phases
 
-- [ ] **Phase 0 – Foundation:** Drizzle + PGlite/Postgres, schema & migrations, Better Auth, env handling, new app shell & nav.
-- [ ] **Phase 1 – Nutrition engine:** USDA ingredient dataset, measure parser, recipe import script, real nutrition on recipe pages, tests.
-- [ ] **Phase 2 – Profile & targets:** onboarding flow, targets calculator, profile page, tests.
-- [ ] **Phase 3 – Planner & Today:** plan generator, `/today` dashboard, regenerate, tests.
-- [ ] **Phase 4 – Places:** Overpass fetch + area cache, Nominatim locality search, `/explore` map, `/places/[id]`, add-a-place.
-- [ ] **Phase 5 – Logging & community:** `/log`, dish creation, ratings, popular & trending, streak.
-- [ ] **Phase 6 – Polish & ship:** landing page, empty states, loading/error states, README, Vercel + Neon deploy guide.
+- [x] **Phase 0 – Foundation:** Drizzle + PGlite/Postgres, schema & migrations, Better Auth, env handling, new app shell & nav.
+- [x] **Phase 1 – Nutrition engine:** USDA ingredient dataset, measure parser, recipe import script, real nutrition on recipe pages, tests.
+- [x] **Phase 2 – Profile & targets:** onboarding flow, targets calculator, profile page, tests.
+- [x] **Phase 3 – Planner & Today:** plan generator, `/today` dashboard, regenerate, tests.
+- [x] **Phase 4 – Places:** Overpass fetch + area cache, Nominatim locality search, `/explore` map, `/places/[id]`, add-a-place.
+- [x] **Phase 5 – Logging & community:** `/log`, dish creation, ratings, popular & trending, streak.
+- [x] **Phase 6 – Polish & ship:** landing page, empty states, loading/error states, README, Vercel + Neon deploy guide.
 
 ---
 
