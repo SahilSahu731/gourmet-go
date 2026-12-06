@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
+import TimeZoneCookie from "@/components/TimeZoneCookie";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +21,6 @@ export const metadata: Metadata = {
     "A personal diet plan that tells you what to cook or where to eat nearby, with real nutrition.",
 };
 
-import { Toaster } from "@/components/ui/sonner";
 
 export default function RootLayout({
   children,
@@ -33,6 +34,7 @@ export default function RootLayout({
       >
         {children}
         <Toaster position="top-center" />
+        <TimeZoneCookie />
         <Analytics />
       </body>
     </html>
