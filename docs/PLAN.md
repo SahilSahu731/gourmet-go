@@ -55,7 +55,7 @@ Long jobs (seeding recipes / nutrition) are standalone `tsx` scripts.
 |---|---|---|
 | Framework | Next.js 16 App Router (existing) | full-stack in one app |
 | Database | PostgreSQL + **Drizzle ORM** | typed SQL, simple migrations |
-| Local DB | **PGlite** (Postgres in-process, file in `.data/`) when `DATABASE_URL` is unset | zero setup for contributors |
+| Local DB | Postgres 16 via `docker compose up -d` | same engine as production (an embedded PGlite fallback was tried and dropped: it corrupted its files under the Next dev server) |
 | Prod DB | Neon / Supabase Postgres via `DATABASE_URL` | serverless-friendly |
 | Auth | **Better Auth** (email + password), Drizzle adapter | runs inside Next, owns its tables |
 | Validation | zod (existing) | shared by forms and actions |
@@ -165,7 +165,7 @@ Old routes `/recipe/[id]`, `/search`, `/favorites` redirect to the new ones.
 ## 7. Environment variables
 
 ```
-DATABASE_URL=            # optional locally (falls back to PGlite in .data/)
+DATABASE_URL=            # postgres://postgres:postgres@localhost:5432/gourmetgo locally
 BETTER_AUTH_SECRET=      # required, 32+ random chars
 BETTER_AUTH_URL=         # e.g. http://localhost:3000
 MEALDB_API_KEY=1         # "1" = TheMealDB test key (dev only)
