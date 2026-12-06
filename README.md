@@ -56,37 +56,47 @@ combines a Bayesian average of ratings, a decaying trending score and distance.
 
 ## Getting started
 
-Requirements: Node 20+, Docker (for the local database).
+Requirements: Node 20+ and a free [Neon](https://neon.tech) Postgres database (no local database needed).
 
-```bash
-npm install
-```
+1. **Create the database:** on neon.tech, create a project, click **Connect**, enable **Connection pooling**
+   and copy the connection string. Tip: create a `dev` branch in Neon (**Branches → Create branch**) and use
+   its connection string locally, so test data never mixes with production.
+2. **Configure:**
 
-```bash
-cp .env.example .env
-```
+   ```bash
+   npm install
+   ```
 
-Set `BETTER_AUTH_SECRET` in `.env` to a random value (for example the output of `openssl rand -base64 32`).
+   ```bash
+   cp .env.example .env
+   ```
 
-```bash
-docker compose up -d
-```
+   In `.env`, set `DATABASE_URL` to the Neon connection string and `BETTER_AUTH_SECRET` to a random value:
 
-```bash
-npm run db:migrate
-```
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+   ```
 
-```bash
-npm run db:seed
-```
+3. **Create tables and load recipes:**
 
-```bash
-npm run dev
-```
+   ```bash
+   npm run db:migrate
+   ```
+
+   ```bash
+   npm run db:seed
+   ```
+
+4. **Run:**
+
+   ```bash
+   npm run dev
+   ```
 
 Open http://localhost:3000, create an account and complete onboarding.
 
-`db:seed` downloads every TheMealDB recipe and computes nutrition (about 10 seconds). Re-running it is safe.
+`db:seed` downloads every TheMealDB recipe and computes nutrition. Re-running it is safe.
+Prefer a local database? `docker compose up -d` starts one; use the local URL shown in `.env.example`.
 
 ### Scripts
 
@@ -103,7 +113,7 @@ Open http://localhost:3000, create an account and complete onboarding.
 
 ## Deploying (Vercel + Neon)
 
-1. Create a Postgres database (e.g. [Neon](https://neon.tech) or Supabase) and copy its connection string.
+1. Use your Neon database (the `main` branch's pooled connection string if you made a `dev` branch).
 2. Run migrations and the seed against it from your machine:
    `DATABASE_URL="<your url>" npm run db:migrate && DATABASE_URL="<your url>" npm run db:seed`
 3. Import the repo in Vercel and set the environment variables: `DATABASE_URL`, `BETTER_AUTH_SECRET`,
