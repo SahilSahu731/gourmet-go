@@ -1,0 +1,5185 @@
+{
+ "foods": {
+  "salt": {
+   "fdcId": 173468,
+   "description": "Salt, table",
+   "per100": {
+    "kcal": 0,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 292,
+    "tbsp": 18,
+    "tsp": 6
+   },
+   "units": {}
+  },
+  "black pepper": {
+   "fdcId": 170931,
+   "description": "Spices, pepper, black",
+   "per100": {
+    "kcal": 251,
+    "protein": 10.39,
+    "carbs": 63.95,
+    "fat": 3.26,
+    "fiber": 25.3
+   },
+   "volume": {
+    "tbsp": 6.9,
+    "tsp": 2.3
+   },
+   "units": {}
+  },
+  "white pepper": {
+   "fdcId": 170933,
+   "description": "Spices, pepper, white",
+   "per100": {
+    "kcal": 296,
+    "protein": 10.4,
+    "carbs": 68.61,
+    "fat": 2.12,
+    "fiber": 26.2
+   },
+   "volume": {
+    "tbsp": 7.1,
+    "tsp": 2.4
+   },
+   "units": {}
+  },
+  "cayenne": {
+   "fdcId": 170932,
+   "description": "Spices, pepper, red or cayenne",
+   "per100": {
+    "kcal": 318,
+    "protein": 12.01,
+    "carbs": 56.63,
+    "fat": 17.27,
+    "fiber": 27.2
+   },
+   "volume": {
+    "tbsp": 5.3,
+    "tsp": 1.8
+   },
+   "units": {}
+  },
+  "paprika": {
+   "fdcId": 171329,
+   "description": "Spices, paprika",
+   "per100": {
+    "kcal": 282,
+    "protein": 14.14,
+    "carbs": 53.99,
+    "fat": 12.89,
+    "fiber": 34.9
+   },
+   "volume": {
+    "tbsp": 6.8,
+    "tsp": 2.3
+   },
+   "units": {}
+  },
+  "cumin": {
+   "fdcId": 170923,
+   "description": "Spices, cumin seed",
+   "per100": {
+    "kcal": 375,
+    "protein": 17.81,
+    "carbs": 44.24,
+    "fat": 22.27,
+    "fiber": 10.5
+   },
+   "volume": {
+    "tbsp": 6,
+    "tsp": 2.1
+   },
+   "units": {}
+  },
+  "coriander seed": {
+   "fdcId": 170922,
+   "description": "Spices, coriander seed",
+   "per100": {
+    "kcal": 298,
+    "protein": 12.37,
+    "carbs": 54.99,
+    "fat": 17.77,
+    "fiber": 41.9
+   },
+   "volume": {
+    "tbsp": 5,
+    "tsp": 1.8
+   },
+   "units": {}
+  },
+  "cinnamon": {
+   "fdcId": 171320,
+   "description": "Spices, cinnamon, ground",
+   "per100": {
+    "kcal": 247,
+    "protein": 3.99,
+    "carbs": 80.59,
+    "fat": 1.24,
+    "fiber": 53.1
+   },
+   "volume": {
+    "tbsp": 7.8,
+    "tsp": 2.6
+   },
+   "units": {}
+  },
+  "nutmeg": {
+   "fdcId": 171326,
+   "description": "Spices, nutmeg, ground",
+   "per100": {
+    "kcal": 525,
+    "protein": 5.84,
+    "carbs": 49.29,
+    "fat": 36.31,
+    "fiber": 20.8
+   },
+   "volume": {
+    "tbsp": 7,
+    "tsp": 2.2
+   },
+   "units": {}
+  },
+  "allspice": {
+   "fdcId": 171315,
+   "description": "Spices, allspice, ground",
+   "per100": {
+    "kcal": 263,
+    "protein": 6.09,
+    "carbs": 72.12,
+    "fat": 8.69,
+    "fiber": 21.6
+   },
+   "volume": {
+    "tbsp": 6,
+    "tsp": 1.9
+   },
+   "units": {}
+  },
+  "bay leaf": {
+   "fdcId": 170917,
+   "description": "Spices, bay leaf",
+   "per100": {
+    "kcal": 313,
+    "protein": 7.61,
+    "carbs": 74.97,
+    "fat": 8.36,
+    "fiber": 26.3
+   },
+   "volume": {
+    "tbsp": 1.8,
+    "tsp": 0.6
+   },
+   "units": {}
+  },
+  "cardamom": {
+   "fdcId": 170919,
+   "description": "Spices, cardamom",
+   "per100": {
+    "kcal": 311,
+    "protein": 10.76,
+    "carbs": 68.47,
+    "fat": 6.7,
+    "fiber": 28
+   },
+   "volume": {
+    "tbsp": 5.8,
+    "tsp": 2
+   },
+   "units": {}
+  },
+  "turmeric": {
+   "fdcId": 172231,
+   "description": "Spices, turmeric, ground",
+   "per100": {
+    "kcal": 312,
+    "protein": 9.68,
+    "carbs": 67.14,
+    "fat": 3.25,
+    "fiber": 22.7
+   },
+   "volume": {
+    "tbsp": 9.4,
+    "tsp": 3
+   },
+   "units": {}
+  },
+  "ground ginger": {
+   "fdcId": 170926,
+   "description": "Spices, ginger, ground",
+   "per100": {
+    "kcal": 335,
+    "protein": 8.98,
+    "carbs": 71.62,
+    "fat": 4.24,
+    "fiber": 14.1
+   },
+   "volume": {
+    "tbsp": 5.2,
+    "tsp": 1.8
+   },
+   "units": {}
+  },
+  "clove": {
+   "fdcId": 171321,
+   "description": "Spices, cloves, ground",
+   "per100": {
+    "kcal": 274,
+    "protein": 5.97,
+    "carbs": 65.53,
+    "fat": 13,
+    "fiber": 33.9
+   },
+   "volume": {
+    "tbsp": 6.5,
+    "tsp": 2.1
+   },
+   "units": {}
+  },
+  "garlic powder": {
+   "fdcId": 171325,
+   "description": "Spices, garlic powder",
+   "per100": {
+    "kcal": 331,
+    "protein": 16.55,
+    "carbs": 72.73,
+    "fat": 0.73,
+    "fiber": 9
+   },
+   "volume": {
+    "tbsp": 9.7,
+    "tsp": 3.1
+   },
+   "units": {}
+  },
+  "onion powder": {
+   "fdcId": 171327,
+   "description": "Spices, onion powder",
+   "per100": {
+    "kcal": 341,
+    "protein": 10.41,
+    "carbs": 79.12,
+    "fat": 1.04,
+    "fiber": 15.2
+   },
+   "volume": {
+    "tbsp": 6.9,
+    "tsp": 2.4
+   },
+   "units": {}
+  },
+  "chili powder": {
+   "fdcId": 171319,
+   "description": "Spices, chili powder",
+   "per100": {
+    "kcal": 282,
+    "protein": 13.46,
+    "carbs": 49.7,
+    "fat": 14.28,
+    "fiber": 34.8
+   },
+   "volume": {
+    "tbsp": 8,
+    "tsp": 2.7
+   },
+   "units": {}
+  },
+  "curry powder": {
+   "fdcId": 170924,
+   "description": "Spices, curry powder",
+   "per100": {
+    "kcal": 325,
+    "protein": 14.29,
+    "carbs": 55.83,
+    "fat": 14.01,
+    "fiber": 53.2
+   },
+   "volume": {
+    "tbsp": 6.3,
+    "tsp": 2
+   },
+   "units": {}
+  },
+  "dried oregano": {
+   "fdcId": 171328,
+   "description": "Spices, oregano, dried",
+   "per100": {
+    "kcal": 265,
+    "protein": 9,
+    "carbs": 68.92,
+    "fat": 4.28,
+    "fiber": 42.5
+   },
+   "volume": {
+    "tsp": 1
+   },
+   "units": {}
+  },
+  "dried thyme": {
+   "fdcId": 170938,
+   "description": "Spices, thyme, dried",
+   "per100": {
+    "kcal": 276,
+    "protein": 9.11,
+    "carbs": 63.94,
+    "fat": 7.43,
+    "fiber": 37
+   },
+   "volume": {
+    "tbsp": 2.7,
+    "tsp": 1
+   },
+   "units": {}
+  },
+  "dried basil": {
+   "fdcId": 171317,
+   "description": "Spices, basil, dried",
+   "per100": {
+    "kcal": 233,
+    "protein": 22.98,
+    "carbs": 47.75,
+    "fat": 4.07,
+    "fiber": 37.7
+   },
+   "volume": {
+    "tbsp": 2.1,
+    "tsp": 0.7
+   },
+   "units": {}
+  },
+  "dried rosemary": {
+   "fdcId": 171333,
+   "description": "Spices, rosemary, dried",
+   "per100": {
+    "kcal": 331,
+    "protein": 4.88,
+    "carbs": 64.06,
+    "fat": 15.22,
+    "fiber": 42.6
+   },
+   "volume": {
+    "tbsp": 3.3,
+    "tsp": 1.2
+   },
+   "units": {}
+  },
+  "dried parsley": {
+   "fdcId": 170930,
+   "description": "Spices, parsley, dried",
+   "per100": {
+    "kcal": 292,
+    "protein": 26.63,
+    "carbs": 50.64,
+    "fat": 5.48,
+    "fiber": 26.7
+   },
+   "volume": {
+    "tbsp": 1.6,
+    "tsp": 0.5
+   },
+   "units": {}
+  },
+  "dried mint": {
+   "fdcId": 172239,
+   "description": "Spearmint, dried",
+   "per100": {
+    "kcal": 285,
+    "protein": 19.93,
+    "carbs": 52.04,
+    "fat": 6.03,
+    "fiber": 29.8
+   },
+   "volume": {
+    "tbsp": 1.6,
+    "tsp": 0.5
+   },
+   "units": {}
+  },
+  "marjoram": {
+   "fdcId": 170928,
+   "description": "Spices, marjoram, dried",
+   "per100": {
+    "kcal": 271,
+    "protein": 12.66,
+    "carbs": 60.56,
+    "fat": 7.04,
+    "fiber": 40.3
+   },
+   "volume": {
+    "tbsp": 1.7,
+    "tsp": 0.6
+   },
+   "units": {}
+  },
+  "sage": {
+   "fdcId": 170935,
+   "description": "Spices, sage, ground",
+   "per100": {
+    "kcal": 315,
+    "protein": 10.63,
+    "carbs": 60.73,
+    "fat": 12.75,
+    "fiber": 40.3
+   },
+   "volume": {
+    "tbsp": 2,
+    "tsp": 0.7
+   },
+   "units": {}
+  },
+  "saffron": {
+   "fdcId": 170934,
+   "description": "Spices, saffron",
+   "per100": {
+    "kcal": 310,
+    "protein": 11.43,
+    "carbs": 65.37,
+    "fat": 5.85,
+    "fiber": 3.9
+   },
+   "volume": {
+    "tbsp": 2.1,
+    "tsp": 0.7
+   },
+   "units": {}
+  },
+  "fennel seed": {
+   "fdcId": 171323,
+   "description": "Spices, fennel seed",
+   "per100": {
+    "kcal": 345,
+    "protein": 15.8,
+    "carbs": 52.29,
+    "fat": 14.87,
+    "fiber": 39.8
+   },
+   "volume": {
+    "tbsp": 5.8,
+    "tsp": 2
+   },
+   "units": {}
+  },
+  "mustard seed": {
+   "fdcId": 170929,
+   "description": "Spices, mustard seed, ground",
+   "per100": {
+    "kcal": 508,
+    "protein": 26.08,
+    "carbs": 28.09,
+    "fat": 36.24,
+    "fiber": 12.2
+   },
+   "volume": {
+    "tbsp": 6.3,
+    "tsp": 2
+   },
+   "units": {}
+  },
+  "poppy seed": {
+   "fdcId": 171330,
+   "description": "Spices, poppy seed",
+   "per100": {
+    "kcal": 525,
+    "protein": 17.99,
+    "carbs": 28.13,
+    "fat": 41.56,
+    "fiber": 19.5
+   },
+   "volume": {
+    "tbsp": 8.8,
+    "tsp": 2.8
+   },
+   "units": {}
+  },
+  "dill seed": {
+   "fdcId": 170925,
+   "description": "Spices, dill seed",
+   "per100": {
+    "kcal": 305,
+    "protein": 15.98,
+    "carbs": 55.17,
+    "fat": 14.54,
+    "fiber": 21.1
+   },
+   "volume": {
+    "tbsp": 6.6,
+    "tsp": 2.1
+   },
+   "units": {}
+  },
+  "parsley": {
+   "fdcId": 170416,
+   "description": "Parsley, fresh",
+   "per100": {
+    "kcal": 36,
+    "protein": 2.97,
+    "carbs": 6.33,
+    "fat": 0.79,
+    "fiber": 3.3
+   },
+   "volume": {
+    "cup": 60,
+    "tbsp": 3.8
+   },
+   "units": {
+    "sprig": 1
+   }
+  },
+  "coriander": {
+   "fdcId": 169997,
+   "description": "Coriander (cilantro) leaves, raw",
+   "per100": {
+    "kcal": 23,
+    "protein": 2.13,
+    "carbs": 3.67,
+    "fat": 0.52,
+    "fiber": 2.8
+   },
+   "volume": {
+    "cup": 16
+   },
+   "units": {
+    "sprig": 2.2
+   }
+  },
+  "basil": {
+   "fdcId": 172232,
+   "description": "Basil, fresh",
+   "per100": {
+    "kcal": 23,
+    "protein": 3.15,
+    "carbs": 2.65,
+    "fat": 0.64,
+    "fiber": 1.6
+   },
+   "volume": {
+    "cup": 24,
+    "tbsp": 2.7
+   },
+   "units": {
+    "leaf": 0.5
+   }
+  },
+  "thyme": {
+   "fdcId": 173470,
+   "description": "Thyme, fresh",
+   "per100": {
+    "kcal": 101,
+    "protein": 5.56,
+    "carbs": 24.45,
+    "fat": 1.68,
+    "fiber": 14
+   },
+   "volume": {
+    "tsp": 0.8
+   },
+   "units": {}
+  },
+  "rosemary": {
+   "fdcId": 173473,
+   "description": "Rosemary, fresh",
+   "per100": {
+    "kcal": 131,
+    "protein": 3.31,
+    "carbs": 20.7,
+    "fat": 5.86,
+    "fiber": 14.1
+   },
+   "volume": {
+    "tbsp": 1.7,
+    "tsp": 0.7
+   },
+   "units": {}
+  },
+  "dill": {
+   "fdcId": 172233,
+   "description": "Dill weed, fresh",
+   "per100": {
+    "kcal": 43,
+    "protein": 3.46,
+    "carbs": 7.02,
+    "fat": 1.12,
+    "fiber": 2.1
+   },
+   "volume": {
+    "cup": 8.9
+   },
+   "units": {
+    "sprig": 0.2
+   }
+  },
+  "mint": {
+   "fdcId": 173475,
+   "description": "Spearmint, fresh",
+   "per100": {
+    "kcal": 44,
+    "protein": 3.29,
+    "carbs": 8.41,
+    "fat": 0.73,
+    "fiber": 6.8
+   },
+   "volume": {
+    "tbsp": 5.7
+   },
+   "units": {
+    "leaf": 0.2
+   }
+  },
+  "chive": {
+   "fdcId": 169994,
+   "description": "Chives, raw",
+   "per100": {
+    "kcal": 30,
+    "protein": 3.27,
+    "carbs": 4.35,
+    "fat": 0.73,
+    "fiber": 2.5
+   },
+   "volume": {
+    "tbsp": 3,
+    "tsp": 1
+   },
+   "units": {}
+  },
+  "lemongrass": {
+   "fdcId": 168573,
+   "description": "Lemon grass (citronella), raw",
+   "per100": {
+    "kcal": 99,
+    "protein": 1.82,
+    "carbs": 25.31,
+    "fat": 0.49,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 67,
+    "tbsp": 4.8
+   },
+   "units": {}
+  },
+  "vanilla extract": {
+   "fdcId": 173471,
+   "description": "Vanilla extract",
+   "per100": {
+    "kcal": 288,
+    "protein": 0.06,
+    "carbs": 12.65,
+    "fat": 0.06,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 208,
+    "tbsp": 13,
+    "tsp": 4.2
+   },
+   "units": {}
+  },
+  "baking powder": {
+   "fdcId": 172803,
+   "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate",
+   "per100": {
+    "kcal": 53,
+    "protein": 0,
+    "carbs": 27.7,
+    "fat": 0,
+    "fiber": 0.2
+   },
+   "volume": {
+    "tsp": 4.6
+   },
+   "units": {}
+  },
+  "baking soda": {
+   "fdcId": 175040,
+   "description": "Leavening agents, baking soda",
+   "per100": {
+    "kcal": 0,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "tsp": 4.6
+   },
+   "units": {}
+  },
+  "yeast": {
+   "fdcId": 175043,
+   "description": "Leavening agents, yeast, baker's, active dry",
+   "per100": {
+    "kcal": 325,
+    "protein": 40.44,
+    "carbs": 41.22,
+    "fat": 7.61,
+    "fiber": 26.9
+   },
+   "volume": {
+    "tbsp": 12,
+    "tsp": 4
+   },
+   "units": {}
+  },
+  "cornstarch": {
+   "fdcId": 169698,
+   "description": "Cornstarch",
+   "per100": {
+    "kcal": 381,
+    "protein": 0.26,
+    "carbs": 91.27,
+    "fat": 0.05,
+    "fiber": 0.9
+   },
+   "volume": {
+    "cup": 128
+   },
+   "units": {}
+  },
+  "olive oil": {
+   "fdcId": 171413,
+   "description": "Oil, olive, salad or cooking",
+   "per100": {
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 216,
+    "tbsp": 13.5,
+    "tsp": 4.5
+   },
+   "units": {}
+  },
+  "vegetable oil": {
+   "fdcId": 172370,
+   "description": "Oil, vegetable, soybean, refined",
+   "per100": {
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 218,
+    "tbsp": 13.6,
+    "tsp": 4.5
+   },
+   "units": {}
+  },
+  "sunflower oil": {
+   "fdcId": 171025,
+   "description": "Oil, sunflower, linoleic, (approx. 65%)",
+   "per100": {
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 218,
+    "tbsp": 13.6,
+    "tsp": 4.5
+   },
+   "units": {}
+  },
+  "sesame oil": {
+   "fdcId": 171016,
+   "description": "Oil, sesame, salad or cooking",
+   "per100": {
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 218,
+    "tbsp": 13.6,
+    "tsp": 4.5
+   },
+   "units": {}
+  },
+  "coconut oil": {
+   "fdcId": 171412,
+   "description": "Oil, coconut",
+   "per100": {
+    "kcal": 892,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 99.06,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 218,
+    "tbsp": 13.6,
+    "tsp": 4.5
+   },
+   "units": {}
+  },
+  "canola oil": {
+   "fdcId": 172336,
+   "description": "Oil, canola",
+   "per100": {
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 218,
+    "tbsp": 14,
+    "tsp": 4.5
+   },
+   "units": {}
+  },
+  "peanut oil": {
+   "fdcId": 171410,
+   "description": "Oil, peanut, salad or cooking",
+   "per100": {
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 216,
+    "tbsp": 13.5,
+    "tsp": 4.5
+   },
+   "units": {}
+  },
+  "butter": {
+   "fdcId": 173410,
+   "description": "Butter, salted",
+   "per100": {
+    "kcal": 717,
+    "protein": 0.85,
+    "carbs": 0.06,
+    "fat": 81.11,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 227,
+    "tbsp": 14.2
+   },
+   "units": {
+    "stick": 113
+   }
+  },
+  "unsalted butter": {
+   "fdcId": 173430,
+   "description": "Butter, without salt",
+   "per100": {
+    "kcal": 717,
+    "protein": 0.85,
+    "carbs": 0.06,
+    "fat": 81.11,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 227,
+    "tbsp": 14.2
+   },
+   "units": {
+    "stick": 113
+   }
+  },
+  "ghee": {
+   "fdcId": 173412,
+   "description": "Butter oil, anhydrous",
+   "per100": {
+    "kcal": 876,
+    "protein": 0.28,
+    "carbs": 0,
+    "fat": 99.48,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 205,
+    "tbsp": 12.8
+   },
+   "units": {}
+  },
+  "lard": {
+   "fdcId": 171401,
+   "description": "Lard",
+   "per100": {
+    "kcal": 902,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 205,
+    "tbsp": 12.8
+   },
+   "units": {}
+  },
+  "shortening": {
+   "fdcId": 171011,
+   "description": "Shortening, household, soybean (partially hydrogenated)-cottonseed (partially hydrogenated)",
+   "per100": {
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 205,
+    "tbsp": 12.8
+   },
+   "units": {}
+  },
+  "suet": {
+   "fdcId": 170193,
+   "description": "Beef, variety meats and by-products, suet, raw",
+   "per100": {
+    "kcal": 854,
+    "protein": 1.5,
+    "carbs": 0,
+    "fat": 94,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "egg": {
+   "fdcId": 171287,
+   "description": "Egg, whole, raw, fresh",
+   "per100": {
+    "kcal": 143,
+    "protein": 12.56,
+    "carbs": 0.72,
+    "fat": 9.51,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 243
+   },
+   "units": {
+    "large": 50,
+    "xl": 56,
+    "medium": 44,
+    "small": 38
+   }
+  },
+  "egg yolk": {
+   "fdcId": 172184,
+   "description": "Egg, yolk, raw, fresh",
+   "per100": {
+    "kcal": 322,
+    "protein": 15.86,
+    "carbs": 3.59,
+    "fat": 26.54,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 243
+   },
+   "units": {
+    "large": 17
+   }
+  },
+  "egg white": {
+   "fdcId": 172183,
+   "description": "Egg, white, raw, fresh",
+   "per100": {
+    "kcal": 52,
+    "protein": 10.9,
+    "carbs": 0.73,
+    "fat": 0.17,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 243
+   },
+   "units": {
+    "large": 33
+   }
+  },
+  "milk": {
+   "fdcId": 171265,
+   "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+   "per100": {
+    "kcal": 61,
+    "protein": 3.15,
+    "carbs": 4.8,
+    "fat": 3.25,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 244,
+    "tbsp": 15
+   },
+   "units": {}
+  },
+  "skimmed milk": {
+   "fdcId": 171269,
+   "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+   "per100": {
+    "kcal": 34,
+    "protein": 3.37,
+    "carbs": 4.96,
+    "fat": 0.08,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 245
+   },
+   "units": {}
+  },
+  "condensed milk": {
+   "fdcId": 171275,
+   "description": "Milk, canned, condensed, sweetened",
+   "per100": {
+    "kcal": 321,
+    "protein": 7.91,
+    "carbs": 54.4,
+    "fat": 8.7,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 306
+   },
+   "units": {}
+  },
+  "evaporated milk": {
+   "fdcId": 171276,
+   "description": "Milk, canned, evaporated, with added vitamin D and without added vitamin A",
+   "per100": {
+    "kcal": 134,
+    "protein": 6.81,
+    "carbs": 10.04,
+    "fat": 7.56,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 252
+   },
+   "units": {}
+  },
+  "buttermilk": {
+   "fdcId": 172225,
+   "description": "Milk, buttermilk, fluid, whole",
+   "per100": {
+    "kcal": 62,
+    "protein": 3.21,
+    "carbs": 4.88,
+    "fat": 3.31,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 245
+   },
+   "units": {}
+  },
+  "heavy cream": {
+   "fdcId": 170859,
+   "description": "Cream, fluid, heavy whipping",
+   "per100": {
+    "kcal": 340,
+    "protein": 2.84,
+    "carbs": 2.84,
+    "fat": 36.08,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 120,
+    "tbsp": 15
+   },
+   "units": {}
+  },
+  "single cream": {
+   "fdcId": 170857,
+   "description": "Cream, fluid, light (coffee cream or table cream)",
+   "per100": {
+    "kcal": 195,
+    "protein": 2.96,
+    "carbs": 3.66,
+    "fat": 19.1,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 240,
+    "tbsp": 15
+   },
+   "units": {}
+  },
+  "sour cream": {
+   "fdcId": 171257,
+   "description": "Cream, sour, cultured",
+   "per100": {
+    "kcal": 198,
+    "protein": 2.44,
+    "carbs": 4.63,
+    "fat": 19.35,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 230,
+    "tbsp": 12
+   },
+   "units": {}
+  },
+  "creme fraiche": {
+   "fdcId": 171257,
+   "description": "Cream, sour, cultured",
+   "per100": {
+    "kcal": 198,
+    "protein": 2.44,
+    "carbs": 4.63,
+    "fat": 19.35,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 230,
+    "tbsp": 12
+   },
+   "units": {}
+  },
+  "yogurt": {
+   "fdcId": 171284,
+   "description": "Yogurt, plain, whole milk",
+   "per100": {
+    "kcal": 61,
+    "protein": 3.47,
+    "carbs": 4.66,
+    "fat": 3.25,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 245
+   },
+   "units": {}
+  },
+  "greek yogurt": {
+   "fdcId": 171304,
+   "description": "Yogurt, Greek, plain, whole milk",
+   "per100": {
+    "kcal": 97,
+    "protein": 9,
+    "carbs": 3.98,
+    "fat": 5,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "cream cheese": {
+   "fdcId": 173418,
+   "description": "Cheese, cream",
+   "per100": {
+    "kcal": 350,
+    "protein": 6.15,
+    "carbs": 5.52,
+    "fat": 34.44,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 232,
+    "tbsp": 14.5
+   },
+   "units": {
+    "small": 85
+   }
+  },
+  "cheddar": {
+   "fdcId": 173414,
+   "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 403,
+    "protein": 22.87,
+    "carbs": 3.37,
+    "fat": 33.31,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 132
+   },
+   "units": {
+    "slice": 28
+   }
+  },
+  "mozzarella": {
+   "fdcId": 170845,
+   "description": "Cheese, mozzarella, whole milk",
+   "per100": {
+    "kcal": 299,
+    "protein": 22.17,
+    "carbs": 2.4,
+    "fat": 22.14,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 112
+   },
+   "units": {
+    "slice": 28.3
+   }
+  },
+  "parmesan": {
+   "fdcId": 171247,
+   "description": "Cheese, parmesan, grated",
+   "per100": {
+    "kcal": 420,
+    "protein": 28.42,
+    "carbs": 13.91,
+    "fat": 27.84,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 100,
+    "tbsp": 5
+   },
+   "units": {}
+  },
+  "feta": {
+   "fdcId": 173420,
+   "description": "Cheese, feta",
+   "per100": {
+    "kcal": 265,
+    "protein": 14.21,
+    "carbs": 3.88,
+    "fat": 21.49,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 150
+   },
+   "units": {}
+  },
+  "ricotta": {
+   "fdcId": 170851,
+   "description": "Cheese, ricotta, whole milk",
+   "per100": {
+    "kcal": 150,
+    "protein": 7.54,
+    "carbs": 7.27,
+    "fat": 10.18,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 248
+   },
+   "units": {}
+  },
+  "mascarpone": {
+   "fdcId": 173418,
+   "description": "Cheese, cream",
+   "per100": {
+    "kcal": 350,
+    "protein": 6.15,
+    "carbs": 5.52,
+    "fat": 34.44,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 232,
+    "tbsp": 14.5
+   },
+   "units": {
+    "small": 85
+   }
+  },
+  "gruyere": {
+   "fdcId": 171242,
+   "description": "Cheese, gruyere",
+   "per100": {
+    "kcal": 413,
+    "protein": 29.81,
+    "carbs": 0.36,
+    "fat": 32.34,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 132
+   },
+   "units": {
+    "slice": 28
+   }
+  },
+  "goat cheese": {
+   "fdcId": 173435,
+   "description": "Cheese, goat, soft type",
+   "per100": {
+    "kcal": 264,
+    "protein": 18.52,
+    "carbs": 0,
+    "fat": 21.08,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "paneer": {
+   "fdcId": 170851,
+   "description": "Cheese, ricotta, whole milk",
+   "per100": {
+    "kcal": 150,
+    "protein": 7.54,
+    "carbs": 7.27,
+    "fat": 10.18,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 248
+   },
+   "units": {}
+  },
+  "onion": {
+   "fdcId": 170000,
+   "description": "Onions, raw",
+   "per100": {
+    "kcal": 40,
+    "protein": 1.1,
+    "carbs": 9.34,
+    "fat": 0.1,
+    "fiber": 1.7
+   },
+   "volume": {
+    "cup": 160,
+    "tbsp": 10
+   },
+   "units": {
+    "large": 150,
+    "slice": 38,
+    "medium": 110,
+    "small": 70
+   }
+  },
+  "red onion": {
+   "fdcId": 170000,
+   "description": "Onions, raw",
+   "per100": {
+    "kcal": 40,
+    "protein": 1.1,
+    "carbs": 9.34,
+    "fat": 0.1,
+    "fiber": 1.7
+   },
+   "volume": {
+    "cup": 160,
+    "tbsp": 10
+   },
+   "units": {
+    "large": 150,
+    "slice": 38,
+    "medium": 110,
+    "small": 70
+   }
+  },
+  "spring onion": {
+   "fdcId": 170005,
+   "description": "Onions, spring or scallions (includes tops and bulb), raw",
+   "per100": {
+    "kcal": 32,
+    "protein": 1.83,
+    "carbs": 7.34,
+    "fat": 0.19,
+    "fiber": 2.6
+   },
+   "volume": {
+    "cup": 100,
+    "tbsp": 6
+   },
+   "units": {
+    "large": 25,
+    "medium": 15,
+    "small": 5
+   }
+  },
+  "shallot": {
+   "fdcId": 170499,
+   "description": "Shallots, raw",
+   "per100": {
+    "kcal": 72,
+    "protein": 2.5,
+    "carbs": 16.8,
+    "fat": 0.1,
+    "fiber": 3.2
+   },
+   "volume": {
+    "tbsp": 10
+   },
+   "units": {}
+  },
+  "garlic": {
+   "fdcId": 169230,
+   "description": "Garlic, raw",
+   "per100": {
+    "kcal": 149,
+    "protein": 6.36,
+    "carbs": 33.06,
+    "fat": 0.5,
+    "fiber": 2.1
+   },
+   "volume": {
+    "cup": 136,
+    "tsp": 2.8
+   },
+   "units": {
+    "clove": 3
+   }
+  },
+  "ginger": {
+   "fdcId": 169231,
+   "description": "Ginger root, raw",
+   "per100": {
+    "kcal": 80,
+    "protein": 1.82,
+    "carbs": 17.77,
+    "fat": 0.75,
+    "fiber": 2
+   },
+   "volume": {
+    "cup": 96,
+    "tsp": 2
+   },
+   "units": {
+    "slice": 2.2
+   }
+  },
+  "potato": {
+   "fdcId": 170026,
+   "description": "Potatoes, flesh and skin, raw",
+   "per100": {
+    "kcal": 77,
+    "protein": 2.05,
+    "carbs": 17.49,
+    "fat": 0.09,
+    "fiber": 2.1
+   },
+   "volume": {
+    "cup": 150
+   },
+   "units": {
+    "each": 369
+   }
+  },
+  "sweet potato": {
+   "fdcId": 168482,
+   "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 86,
+    "protein": 1.57,
+    "carbs": 20.12,
+    "fat": 0.05,
+    "fiber": 3
+   },
+   "volume": {
+    "cup": 133
+   },
+   "units": {}
+  },
+  "carrot": {
+   "fdcId": 170393,
+   "description": "Carrots, raw",
+   "per100": {
+    "kcal": 41,
+    "protein": 0.93,
+    "carbs": 9.58,
+    "fat": 0.24,
+    "fiber": 2.8
+   },
+   "volume": {
+    "cup": 128
+   },
+   "units": {
+    "large": 72,
+    "medium": 61,
+    "small": 50,
+    "slice": 3
+   }
+  },
+  "celery": {
+   "fdcId": 169988,
+   "description": "Celery, raw",
+   "per100": {
+    "kcal": 14,
+    "protein": 0.69,
+    "carbs": 2.97,
+    "fat": 0.17,
+    "fiber": 1.6
+   },
+   "volume": {
+    "cup": 101,
+    "tbsp": 7.5
+   },
+   "units": {
+    "stalk": 64
+   }
+  },
+  "tomato": {
+   "fdcId": 170457,
+   "description": "Tomatoes, red, ripe, raw, year round average",
+   "per100": {
+    "kcal": 18,
+    "protein": 0.88,
+    "carbs": 3.89,
+    "fat": 0.2,
+    "fiber": 1.2
+   },
+   "volume": {
+    "cup": 149
+   },
+   "units": {
+    "large": 182,
+    "medium": 123,
+    "slice": 20,
+    "small": 91
+   }
+  },
+  "cherry tomato": {
+   "fdcId": 170457,
+   "description": "Tomatoes, red, ripe, raw, year round average",
+   "per100": {
+    "kcal": 18,
+    "protein": 0.88,
+    "carbs": 3.89,
+    "fat": 0.2,
+    "fiber": 1.2
+   },
+   "volume": {
+    "cup": 149
+   },
+   "units": {
+    "large": 182,
+    "medium": 123,
+    "slice": 20,
+    "small": 91
+   }
+  },
+  "canned tomato": {
+   "fdcId": 170051,
+   "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+   "per100": {
+    "kcal": 16,
+    "protein": 0.79,
+    "carbs": 3.47,
+    "fat": 0.25,
+    "fiber": 1.9
+   },
+   "volume": {
+    "cup": 240,
+    "tbsp": 15
+   },
+   "units": {
+    "large": 164,
+    "medium": 111,
+    "small": 82
+   }
+  },
+  "tomato puree": {
+   "fdcId": 170460,
+   "description": "Tomato products, canned, puree, without salt added",
+   "per100": {
+    "kcal": 38,
+    "protein": 1.65,
+    "carbs": 8.98,
+    "fat": 0.21,
+    "fiber": 1.9
+   },
+   "volume": {
+    "cup": 250
+   },
+   "units": {}
+  },
+  "tomato paste": {
+   "fdcId": 170459,
+   "description": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 82,
+    "protein": 4.32,
+    "carbs": 18.91,
+    "fat": 0.47,
+    "fiber": 4.1
+   },
+   "volume": {
+    "cup": 264,
+    "tbsp": 16
+   },
+   "units": {}
+  },
+  "passata": {
+   "fdcId": 170460,
+   "description": "Tomato products, canned, puree, without salt added",
+   "per100": {
+    "kcal": 38,
+    "protein": 1.65,
+    "carbs": 8.98,
+    "fat": 0.21,
+    "fiber": 1.9
+   },
+   "volume": {
+    "cup": 250
+   },
+   "units": {}
+  },
+  "tomato sauce": {
+   "fdcId": 170054,
+   "description": "Tomato products, canned, sauce",
+   "per100": {
+    "kcal": 24,
+    "protein": 1.2,
+    "carbs": 5.31,
+    "fat": 0.3,
+    "fiber": 1.5
+   },
+   "volume": {
+    "cup": 245
+   },
+   "units": {}
+  },
+  "red pepper": {
+   "fdcId": 170108,
+   "description": "Peppers, sweet, red, raw",
+   "per100": {
+    "kcal": 26,
+    "protein": 0.99,
+    "carbs": 6.03,
+    "fat": 0.3,
+    "fiber": 2.1
+   },
+   "volume": {
+    "cup": 149,
+    "tbsp": 9.3
+   },
+   "units": {
+    "large": 164,
+    "medium": 119,
+    "small": 74
+   }
+  },
+  "green pepper": {
+   "fdcId": 170427,
+   "description": "Peppers, sweet, green, raw",
+   "per100": {
+    "kcal": 20,
+    "protein": 0.86,
+    "carbs": 4.64,
+    "fat": 0.17,
+    "fiber": 1.7
+   },
+   "volume": {
+    "cup": 149,
+    "tbsp": 9.3
+   },
+   "units": {
+    "large": 164,
+    "medium": 119,
+    "small": 74
+   }
+  },
+  "yellow pepper": {
+   "fdcId": 169383,
+   "description": "Peppers, sweet, yellow, raw",
+   "per100": {
+    "kcal": 27,
+    "protein": 1,
+    "carbs": 6.32,
+    "fat": 0.21,
+    "fiber": 0.9
+   },
+   "volume": {},
+   "units": {
+    "each": 186
+   }
+  },
+  "red chilli": {
+   "fdcId": 170106,
+   "description": "Peppers, hot chili, red, raw",
+   "per100": {
+    "kcal": 40,
+    "protein": 1.87,
+    "carbs": 8.81,
+    "fat": 0.44,
+    "fiber": 1.5
+   },
+   "volume": {
+    "cup": 150
+   },
+   "units": {
+    "each": 45
+   }
+  },
+  "green chilli": {
+   "fdcId": 170497,
+   "description": "Peppers, hot chili, green, raw",
+   "per100": {
+    "kcal": 40,
+    "protein": 2,
+    "carbs": 9.46,
+    "fat": 0.2,
+    "fiber": 1.5
+   },
+   "volume": {
+    "cup": 150
+   },
+   "units": {
+    "each": 45
+   }
+  },
+  "jalapeno": {
+   "fdcId": 168576,
+   "description": "Peppers, jalapeno, raw",
+   "per100": {
+    "kcal": 29,
+    "protein": 0.91,
+    "carbs": 6.5,
+    "fat": 0.37,
+    "fiber": 2.8
+   },
+   "volume": {
+    "cup": 90
+   },
+   "units": {
+    "each": 14
+   }
+  },
+  "cucumber": {
+   "fdcId": 168409,
+   "description": "Cucumber, with peel, raw",
+   "per100": {
+    "kcal": 15,
+    "protein": 0.65,
+    "carbs": 3.63,
+    "fat": 0.11,
+    "fiber": 0.5
+   },
+   "volume": {
+    "cup": 104
+   },
+   "units": {}
+  },
+  "cabbage": {
+   "fdcId": 169975,
+   "description": "Cabbage, raw",
+   "per100": {
+    "kcal": 25,
+    "protein": 1.28,
+    "carbs": 5.8,
+    "fat": 0.1,
+    "fiber": 2.5
+   },
+   "volume": {
+    "cup": 89
+   },
+   "units": {
+    "head": 1248,
+    "leaf": 33
+   }
+  },
+  "red cabbage": {
+   "fdcId": 169977,
+   "description": "Cabbage, red, raw",
+   "per100": {
+    "kcal": 31,
+    "protein": 1.43,
+    "carbs": 7.37,
+    "fat": 0.16,
+    "fiber": 2.1
+   },
+   "volume": {
+    "cup": 89
+   },
+   "units": {
+    "head": 1134,
+    "leaf": 23
+   }
+  },
+  "lettuce": {
+   "fdcId": 169249,
+   "description": "Lettuce, green leaf, raw",
+   "per100": {
+    "kcal": 15,
+    "protein": 1.36,
+    "carbs": 2.87,
+    "fat": 0.15,
+    "fiber": 1.3
+   },
+   "volume": {
+    "cup": 36
+   },
+   "units": {
+    "head": 360,
+    "leaf": 4.8
+   }
+  },
+  "spinach": {
+   "fdcId": 168462,
+   "description": "Spinach, raw",
+   "per100": {
+    "kcal": 23,
+    "protein": 2.86,
+    "carbs": 3.63,
+    "fat": 0.39,
+    "fiber": 2.2
+   },
+   "volume": {
+    "cup": 30
+   },
+   "units": {
+    "leaf": 10
+   }
+  },
+  "kale": {
+   "fdcId": 168421,
+   "description": "Kale, raw",
+   "per100": {
+    "kcal": 35,
+    "protein": 2.92,
+    "carbs": 4.42,
+    "fat": 1.49,
+    "fiber": 4.1
+   },
+   "volume": {
+    "cup": 21
+   },
+   "units": {}
+  },
+  "rocket": {
+   "fdcId": 169387,
+   "description": "Arugula, raw",
+   "per100": {
+    "kcal": 25,
+    "protein": 2.58,
+    "carbs": 3.65,
+    "fat": 0.66,
+    "fiber": 1.6
+   },
+   "volume": {
+    "cup": 20
+   },
+   "units": {
+    "leaf": 2
+   }
+  },
+  "broccoli": {
+   "fdcId": 170379,
+   "description": "Broccoli, raw",
+   "per100": {
+    "kcal": 34,
+    "protein": 2.82,
+    "carbs": 6.64,
+    "fat": 0.37,
+    "fiber": 2.6
+   },
+   "volume": {
+    "cup": 91
+   },
+   "units": {
+    "stalk": 151
+   }
+  },
+  "cauliflower": {
+   "fdcId": 169986,
+   "description": "Cauliflower, raw",
+   "per100": {
+    "kcal": 25,
+    "protein": 1.92,
+    "carbs": 4.97,
+    "fat": 0.28,
+    "fiber": 2
+   },
+   "volume": {
+    "cup": 107
+   },
+   "units": {
+    "head": 840
+   }
+  },
+  "mushroom": {
+   "fdcId": 169251,
+   "description": "Mushrooms, white, raw",
+   "per100": {
+    "kcal": 22,
+    "protein": 3.09,
+    "carbs": 3.26,
+    "fat": 0.34,
+    "fiber": 1
+   },
+   "volume": {
+    "cup": 70
+   },
+   "units": {
+    "large": 23,
+    "medium": 18,
+    "slice": 6,
+    "small": 10
+   }
+  },
+  "shiitake mushroom": {
+   "fdcId": 169242,
+   "description": "Mushrooms, shiitake, raw",
+   "per100": {
+    "kcal": 34,
+    "protein": 2.24,
+    "carbs": 6.79,
+    "fat": 0.49,
+    "fiber": 2.5
+   },
+   "volume": {},
+   "units": {
+    "piece": 19
+   }
+  },
+  "aubergine": {
+   "fdcId": 169228,
+   "description": "Eggplant, raw",
+   "per100": {
+    "kcal": 25,
+    "protein": 0.98,
+    "carbs": 5.88,
+    "fat": 0.18,
+    "fiber": 3
+   },
+   "volume": {
+    "cup": 82
+   },
+   "units": {}
+  },
+  "courgette": {
+   "fdcId": 169291,
+   "description": "Squash, summer, zucchini, includes skin, raw",
+   "per100": {
+    "kcal": 17,
+    "protein": 1.21,
+    "carbs": 3.11,
+    "fat": 0.32,
+    "fiber": 1
+   },
+   "volume": {
+    "cup": 124
+   },
+   "units": {
+    "large": 323,
+    "medium": 196,
+    "slice": 9.9,
+    "small": 118
+   }
+  },
+  "leek": {
+   "fdcId": 169246,
+   "description": "Leeks, (bulb and lower leaf-portion), raw",
+   "per100": {
+    "kcal": 61,
+    "protein": 1.5,
+    "carbs": 14.15,
+    "fat": 0.3,
+    "fiber": 1.8
+   },
+   "volume": {
+    "cup": 89
+   },
+   "units": {
+    "slice": 6
+   }
+  },
+  "pea": {
+   "fdcId": 170419,
+   "description": "Peas, green, raw",
+   "per100": {
+    "kcal": 81,
+    "protein": 5.42,
+    "carbs": 14.45,
+    "fat": 0.4,
+    "fiber": 5.7
+   },
+   "volume": {
+    "cup": 145
+   },
+   "units": {}
+  },
+  "green bean": {
+   "fdcId": 169961,
+   "description": "Beans, snap, green, raw",
+   "per100": {
+    "kcal": 31,
+    "protein": 1.83,
+    "carbs": 6.97,
+    "fat": 0.22,
+    "fiber": 2.7
+   },
+   "volume": {
+    "cup": 100
+   },
+   "units": {}
+  },
+  "broad bean": {
+   "fdcId": 175205,
+   "description": "Broadbeans (fava beans), mature seeds, raw",
+   "per100": {
+    "kcal": 341,
+    "protein": 26.12,
+    "carbs": 58.29,
+    "fat": 1.53,
+    "fiber": 25
+   },
+   "volume": {
+    "cup": 150,
+    "tbsp": 9.4
+   },
+   "units": {}
+  },
+  "sweetcorn": {
+   "fdcId": 169998,
+   "description": "Corn, sweet, yellow, raw",
+   "per100": {
+    "kcal": 86,
+    "protein": 3.27,
+    "carbs": 18.7,
+    "fat": 1.35,
+    "fiber": 2
+   },
+   "volume": {
+    "cup": 145
+   },
+   "units": {
+    "large": 143,
+    "medium": 102,
+    "small": 73
+   }
+  },
+  "pumpkin": {
+   "fdcId": 168448,
+   "description": "Pumpkin, raw",
+   "per100": {
+    "kcal": 26,
+    "protein": 1,
+    "carbs": 6.5,
+    "fat": 0.1,
+    "fiber": 0.5
+   },
+   "volume": {
+    "cup": 116
+   },
+   "units": {}
+  },
+  "butternut squash": {
+   "fdcId": 169295,
+   "description": "Squash, winter, butternut, raw",
+   "per100": {
+    "kcal": 45,
+    "protein": 1,
+    "carbs": 11.69,
+    "fat": 0.1,
+    "fiber": 2
+   },
+   "volume": {
+    "cup": 140
+   },
+   "units": {}
+  },
+  "beetroot": {
+   "fdcId": 169145,
+   "description": "Beets, raw",
+   "per100": {
+    "kcal": 43,
+    "protein": 1.61,
+    "carbs": 9.56,
+    "fat": 0.17,
+    "fiber": 2.8
+   },
+   "volume": {
+    "cup": 136
+   },
+   "units": {}
+  },
+  "asparagus": {
+   "fdcId": 168389,
+   "description": "Asparagus, raw",
+   "per100": {
+    "kcal": 20,
+    "protein": 2.2,
+    "carbs": 3.88,
+    "fat": 0.12,
+    "fiber": 2.1
+   },
+   "volume": {
+    "cup": 134
+   },
+   "units": {
+    "small": 12,
+    "medium": 16,
+    "large": 20
+   }
+  },
+  "fennel": {
+   "fdcId": 169385,
+   "description": "Fennel, bulb, raw",
+   "per100": {
+    "kcal": 31,
+    "protein": 1.24,
+    "carbs": 7.3,
+    "fat": 0.2,
+    "fiber": 3.1
+   },
+   "volume": {
+    "cup": 87
+   },
+   "units": {
+    "head": 234
+   }
+  },
+  "celeriac": {
+   "fdcId": 170400,
+   "description": "Celeriac, raw",
+   "per100": {
+    "kcal": 42,
+    "protein": 1.5,
+    "carbs": 9.2,
+    "fat": 0.3,
+    "fiber": 1.8
+   },
+   "volume": {
+    "cup": 156
+   },
+   "units": {}
+  },
+  "swede": {
+   "fdcId": 168454,
+   "description": "Rutabagas, raw",
+   "per100": {
+    "kcal": 37,
+    "protein": 1.08,
+    "carbs": 8.62,
+    "fat": 0.16,
+    "fiber": 2.3
+   },
+   "volume": {
+    "cup": 140
+   },
+   "units": {
+    "large": 772,
+    "medium": 386,
+    "small": 192
+   }
+  },
+  "parsnip": {
+   "fdcId": 170417,
+   "description": "Parsnips, raw",
+   "per100": {
+    "kcal": 75,
+    "protein": 1.2,
+    "carbs": 17.99,
+    "fat": 0.3,
+    "fiber": 4.9
+   },
+   "volume": {
+    "cup": 133
+   },
+   "units": {}
+  },
+  "turnip": {
+   "fdcId": 170465,
+   "description": "Turnips, raw",
+   "per100": {
+    "kcal": 28,
+    "protein": 0.9,
+    "carbs": 6.43,
+    "fat": 0.1,
+    "fiber": 1.8
+   },
+   "volume": {
+    "cup": 130
+   },
+   "units": {
+    "large": 183,
+    "medium": 122,
+    "slice": 15,
+    "small": 61
+   }
+  },
+  "bean sprout": {
+   "fdcId": 169957,
+   "description": "Mung beans, mature seeds, sprouted, raw",
+   "per100": {
+    "kcal": 30,
+    "protein": 3.04,
+    "carbs": 5.94,
+    "fat": 0.18,
+    "fiber": 1.8
+   },
+   "volume": {
+    "cup": 104
+   },
+   "units": {}
+  },
+  "okra": {
+   "fdcId": 169260,
+   "description": "Okra, raw",
+   "per100": {
+    "kcal": 33,
+    "protein": 1.93,
+    "carbs": 7.45,
+    "fat": 0.19,
+    "fiber": 3.2
+   },
+   "volume": {
+    "cup": 100
+   },
+   "units": {}
+  },
+  "avocado": {
+   "fdcId": 171705,
+   "description": "Avocados, raw, all commercial varieties",
+   "per100": {
+    "kcal": 160,
+    "protein": 2,
+    "carbs": 8.53,
+    "fat": 14.66,
+    "fiber": 6.7
+   },
+   "volume": {
+    "cup": 150
+   },
+   "units": {
+    "each": 201
+   }
+  },
+  "black olive": {
+   "fdcId": 169094,
+   "description": "Olives, ripe, canned (small-extra large)",
+   "per100": {
+    "kcal": 116,
+    "protein": 0.84,
+    "carbs": 6.04,
+    "fat": 10.9,
+    "fiber": 1.6
+   },
+   "volume": {
+    "tbsp": 8.4
+   },
+   "units": {
+    "large": 4.4,
+    "small": 3.2
+   }
+  },
+  "green olive": {
+   "fdcId": 169096,
+   "description": "Olives, pickled, canned or bottled, green",
+   "per100": {
+    "kcal": 145,
+    "protein": 1.03,
+    "carbs": 3.84,
+    "fat": 15.32,
+    "fiber": 3.3
+   },
+   "volume": {},
+   "units": {}
+  },
+  "sauerkraut": {
+   "fdcId": 169279,
+   "description": "Sauerkraut, canned, solids and liquids",
+   "per100": {
+    "kcal": 19,
+    "protein": 0.91,
+    "carbs": 4.28,
+    "fat": 0.14,
+    "fiber": 2.9
+   },
+   "volume": {
+    "cup": 142
+   },
+   "units": {}
+  },
+  "bok choy": {
+   "fdcId": 170390,
+   "description": "Cabbage, chinese (pak-choi), raw",
+   "per100": {
+    "kcal": 13,
+    "protein": 1.5,
+    "carbs": 2.18,
+    "fat": 0.2,
+    "fiber": 1
+   },
+   "volume": {
+    "cup": 70
+   },
+   "units": {
+    "head": 840,
+    "leaf": 14
+   }
+  },
+  "lemon": {
+   "fdcId": 167746,
+   "description": "Lemons, raw, without peel",
+   "per100": {
+    "kcal": 29,
+    "protein": 1.1,
+    "carbs": 9.32,
+    "fat": 0.3,
+    "fiber": 2.8
+   },
+   "volume": {
+    "cup": 212
+   },
+   "units": {
+    "each": 58
+   }
+  },
+  "lemon juice": {
+   "fdcId": 167747,
+   "description": "Lemon juice, raw",
+   "per100": {
+    "kcal": 22,
+    "protein": 0.35,
+    "carbs": 6.9,
+    "fat": 0.24,
+    "fiber": 0.3
+   },
+   "volume": {
+    "cup": 244
+   },
+   "units": {
+    "each": 48
+   }
+  },
+  "lemon zest": {
+   "fdcId": 167749,
+   "description": "Lemon peel, raw",
+   "per100": {
+    "kcal": 47,
+    "protein": 1.5,
+    "carbs": 16,
+    "fat": 0.3,
+    "fiber": 10.6
+   },
+   "volume": {
+    "tbsp": 6,
+    "tsp": 2
+   },
+   "units": {}
+  },
+  "lime": {
+   "fdcId": 168155,
+   "description": "Limes, raw",
+   "per100": {
+    "kcal": 30,
+    "protein": 0.7,
+    "carbs": 10.54,
+    "fat": 0.2,
+    "fiber": 2.8
+   },
+   "volume": {},
+   "units": {
+    "each": 67
+   }
+  },
+  "lime juice": {
+   "fdcId": 168156,
+   "description": "Lime juice, raw",
+   "per100": {
+    "kcal": 25,
+    "protein": 0.42,
+    "carbs": 8.42,
+    "fat": 0.07,
+    "fiber": 0.4
+   },
+   "volume": {
+    "cup": 242
+   },
+   "units": {
+    "each": 44
+   }
+  },
+  "orange": {
+   "fdcId": 169097,
+   "description": "Oranges, raw, all commercial varieties",
+   "per100": {
+    "kcal": 47,
+    "protein": 0.94,
+    "carbs": 11.75,
+    "fat": 0.12,
+    "fiber": 2.4
+   },
+   "volume": {
+    "cup": 180
+   },
+   "units": {
+    "large": 184,
+    "small": 96,
+    "each": 131
+   }
+  },
+  "orange juice": {
+   "fdcId": 169098,
+   "description": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 45,
+    "protein": 0.7,
+    "carbs": 10.4,
+    "fat": 0.2,
+    "fiber": 0.2
+   },
+   "volume": {
+    "cup": 248
+   },
+   "units": {
+    "each": 86
+   }
+  },
+  "apple": {
+   "fdcId": 171688,
+   "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 52,
+    "protein": 0.26,
+    "carbs": 13.81,
+    "fat": 0.17,
+    "fiber": 2.4
+   },
+   "volume": {
+    "cup": 125
+   },
+   "units": {
+    "large": 223,
+    "medium": 182,
+    "small": 149,
+    "xl": 101
+   }
+  },
+  "banana": {
+   "fdcId": 173944,
+   "description": "Bananas, raw",
+   "per100": {
+    "kcal": 89,
+    "protein": 1.09,
+    "carbs": 22.84,
+    "fat": 0.33,
+    "fiber": 2.6
+   },
+   "volume": {
+    "cup": 225
+   },
+   "units": {
+    "xl": 81,
+    "small": 101,
+    "medium": 118,
+    "large": 136
+   }
+  },
+  "strawberry": {
+   "fdcId": 167762,
+   "description": "Strawberries, raw",
+   "per100": {
+    "kcal": 32,
+    "protein": 0.67,
+    "carbs": 7.68,
+    "fat": 0.3,
+    "fiber": 2
+   },
+   "volume": {
+    "cup": 152
+   },
+   "units": {
+    "xl": 27,
+    "large": 18,
+    "medium": 12,
+    "small": 7
+   }
+  },
+  "raspberry": {
+   "fdcId": 167755,
+   "description": "Raspberries, raw",
+   "per100": {
+    "kcal": 52,
+    "protein": 1.2,
+    "carbs": 11.94,
+    "fat": 0.65,
+    "fiber": 6.5
+   },
+   "volume": {
+    "cup": 123
+   },
+   "units": {}
+  },
+  "blackberry": {
+   "fdcId": 173946,
+   "description": "Blackberries, raw",
+   "per100": {
+    "kcal": 43,
+    "protein": 1.39,
+    "carbs": 9.61,
+    "fat": 0.49,
+    "fiber": 5.3
+   },
+   "volume": {
+    "cup": 144
+   },
+   "units": {}
+  },
+  "blueberry": {
+   "fdcId": 171711,
+   "description": "Blueberries, raw",
+   "per100": {
+    "kcal": 57,
+    "protein": 0.74,
+    "carbs": 14.49,
+    "fat": 0.33,
+    "fiber": 2.4
+   },
+   "volume": {
+    "cup": 148
+   },
+   "units": {}
+  },
+  "mango": {
+   "fdcId": 169910,
+   "description": "Mangos, raw",
+   "per100": {
+    "kcal": 60,
+    "protein": 0.82,
+    "carbs": 14.98,
+    "fat": 0.38,
+    "fiber": 1.6
+   },
+   "volume": {
+    "cup": 165
+   },
+   "units": {
+    "each": 336
+   }
+  },
+  "pineapple": {
+   "fdcId": 169124,
+   "description": "Pineapple, raw, all varieties",
+   "per100": {
+    "kcal": 50,
+    "protein": 0.54,
+    "carbs": 13.12,
+    "fat": 0.12,
+    "fiber": 1.4
+   },
+   "volume": {
+    "cup": 165
+   },
+   "units": {
+    "each": 905,
+    "slice": 166
+   }
+  },
+  "pear": {
+   "fdcId": 169118,
+   "description": "Pears, raw",
+   "per100": {
+    "kcal": 57,
+    "protein": 0.36,
+    "carbs": 15.23,
+    "fat": 0.14,
+    "fiber": 3.1
+   },
+   "volume": {
+    "cup": 140
+   },
+   "units": {
+    "small": 148,
+    "medium": 178,
+    "large": 230
+   }
+  },
+  "peach": {
+   "fdcId": 169928,
+   "description": "Peaches, yellow, raw",
+   "per100": {
+    "kcal": 39,
+    "protein": 0.91,
+    "carbs": 9.54,
+    "fat": 0.25,
+    "fiber": 1.5
+   },
+   "volume": {
+    "cup": 154
+   },
+   "units": {
+    "small": 130,
+    "medium": 150,
+    "large": 175,
+    "xl": 224
+   }
+  },
+  "raisin": {
+   "fdcId": 168165,
+   "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 299,
+    "protein": 3.3,
+    "carbs": 79.32,
+    "fat": 0.25,
+    "fiber": 4.5
+   },
+   "volume": {
+    "cup": 165
+   },
+   "units": {
+    "small": 43
+   }
+  },
+  "dried apricot": {
+   "fdcId": 173941,
+   "description": "Apricots, dried, sulfured, uncooked",
+   "per100": {
+    "kcal": 241,
+    "protein": 3.39,
+    "carbs": 62.64,
+    "fat": 0.51,
+    "fiber": 7.3
+   },
+   "volume": {
+    "cup": 130
+   },
+   "units": {}
+  },
+  "dried fruit": {
+   "fdcId": 174668,
+   "description": "Fruit cocktail, (peach and pineapple and pear and grape and cherry), canned, juice pack, solids and liquids",
+   "per100": {
+    "kcal": 46,
+    "protein": 0.46,
+    "carbs": 11.86,
+    "fat": 0.01,
+    "fiber": 1
+   },
+   "volume": {
+    "cup": 237
+   },
+   "units": {}
+  },
+  "date": {
+   "fdcId": 168191,
+   "description": "Dates, medjool",
+   "per100": {
+    "kcal": 277,
+    "protein": 1.81,
+    "carbs": 74.97,
+    "fat": 0.15,
+    "fiber": 6.7
+   },
+   "volume": {},
+   "units": {}
+  },
+  "coconut": {
+   "fdcId": 170169,
+   "description": "Nuts, coconut meat, raw",
+   "per100": {
+    "kcal": 354,
+    "protein": 3.33,
+    "carbs": 15.23,
+    "fat": 33.49,
+    "fiber": 9
+   },
+   "volume": {
+    "cup": 80
+   },
+   "units": {
+    "medium": 397,
+    "piece": 45
+   }
+  },
+  "desiccated coconut": {
+   "fdcId": 170170,
+   "description": "Nuts, coconut meat, dried (desiccated), not sweetened",
+   "per100": {
+    "kcal": 660,
+    "protein": 6.88,
+    "carbs": 23.65,
+    "fat": 64.53,
+    "fiber": 16.3
+   },
+   "volume": {},
+   "units": {}
+  },
+  "coconut milk": {
+   "fdcId": 170173,
+   "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+   "per100": {
+    "kcal": 197,
+    "protein": 2.02,
+    "carbs": 2.81,
+    "fat": 21.33,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 226,
+    "tbsp": 15
+   },
+   "units": {}
+  },
+  "coconut cream": {
+   "fdcId": 170171,
+   "description": "Nuts, coconut cream, canned, sweetened",
+   "per100": {
+    "kcal": 357,
+    "protein": 1.17,
+    "carbs": 53.21,
+    "fat": 16.31,
+    "fiber": 0.2
+   },
+   "volume": {
+    "cup": 296,
+    "tbsp": 19
+   },
+   "units": {}
+  },
+  "flour": {
+   "fdcId": 168894,
+   "description": "Wheat flour, white, all-purpose, enriched, bleached",
+   "per100": {
+    "kcal": 364,
+    "protein": 10.33,
+    "carbs": 76.31,
+    "fat": 0.98,
+    "fiber": 2.7
+   },
+   "volume": {
+    "cup": 125
+   },
+   "units": {}
+  },
+  "self-raising flour": {
+   "fdcId": 168895,
+   "description": "Wheat flour, white, all-purpose, self-rising, enriched",
+   "per100": {
+    "kcal": 354,
+    "protein": 9.89,
+    "carbs": 74.22,
+    "fat": 0.97,
+    "fiber": 2.7
+   },
+   "volume": {
+    "cup": 125
+   },
+   "units": {}
+  },
+  "bread flour": {
+   "fdcId": 168896,
+   "description": "Wheat flour, white, bread, enriched",
+   "per100": {
+    "kcal": 361,
+    "protein": 11.98,
+    "carbs": 72.53,
+    "fat": 1.66,
+    "fiber": 2.4
+   },
+   "volume": {
+    "cup": 137
+   },
+   "units": {}
+  },
+  "wholemeal flour": {
+   "fdcId": 168893,
+   "description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 340,
+    "protein": 13.21,
+    "carbs": 71.97,
+    "fat": 2.5,
+    "fiber": 10.7
+   },
+   "volume": {
+    "cup": 120
+   },
+   "units": {}
+  },
+  "corn flour": {
+   "fdcId": 170290,
+   "description": "Corn flour, whole-grain, yellow",
+   "per100": {
+    "kcal": 361,
+    "protein": 6.93,
+    "carbs": 76.85,
+    "fat": 3.86,
+    "fiber": 7.3
+   },
+   "volume": {
+    "cup": 117
+   },
+   "units": {}
+  },
+  "semolina": {
+   "fdcId": 169715,
+   "description": "Semolina, enriched",
+   "per100": {
+    "kcal": 360,
+    "protein": 12.68,
+    "carbs": 72.83,
+    "fat": 1.05,
+    "fiber": 3.9
+   },
+   "volume": {
+    "cup": 167
+   },
+   "units": {}
+  },
+  "rice": {
+   "fdcId": 168877,
+   "description": "Rice, white, long-grain, regular, raw, enriched",
+   "per100": {
+    "kcal": 365,
+    "protein": 7.13,
+    "carbs": 79.95,
+    "fat": 0.66,
+    "fiber": 1.3
+   },
+   "volume": {
+    "cup": 185
+   },
+   "units": {}
+  },
+  "brown rice": {
+   "fdcId": 169703,
+   "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 367,
+    "protein": 7.54,
+    "carbs": 76.25,
+    "fat": 3.2,
+    "fiber": 3.6
+   },
+   "volume": {
+    "cup": 185
+   },
+   "units": {}
+  },
+  "arborio rice": {
+   "fdcId": 168879,
+   "description": "Rice, white, medium-grain, raw, enriched",
+   "per100": {
+    "kcal": 360,
+    "protein": 6.61,
+    "carbs": 79.34,
+    "fat": 0.58,
+    "fiber": 1.4
+   },
+   "volume": {
+    "cup": 195
+   },
+   "units": {}
+  },
+  "glutinous rice": {
+   "fdcId": 168883,
+   "description": "Rice, white, glutinous, unenriched, uncooked",
+   "per100": {
+    "kcal": 370,
+    "protein": 6.81,
+    "carbs": 81.68,
+    "fat": 0.55,
+    "fiber": 2.8
+   },
+   "volume": {
+    "cup": 185
+   },
+   "units": {}
+  },
+  "oat": {
+   "fdcId": 169705,
+   "description": "Oats (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 389,
+    "protein": 16.89,
+    "carbs": 66.27,
+    "fat": 6.9,
+    "fiber": 10.6
+   },
+   "volume": {
+    "cup": 156
+   },
+   "units": {}
+  },
+  "pasta": {
+   "fdcId": 169736,
+   "description": "Pasta, dry, enriched",
+   "per100": {
+    "kcal": 371,
+    "protein": 13.04,
+    "carbs": 74.67,
+    "fat": 1.51,
+    "fiber": 3.2
+   },
+   "volume": {
+    "cup": 91
+   },
+   "units": {}
+  },
+  "egg noodle": {
+   "fdcId": 169731,
+   "description": "Noodles, egg, dry, enriched",
+   "per100": {
+    "kcal": 384,
+    "protein": 14.16,
+    "carbs": 71.27,
+    "fat": 4.44,
+    "fiber": 3.3
+   },
+   "volume": {
+    "cup": 38
+   },
+   "units": {}
+  },
+  "rice noodle": {
+   "fdcId": 169742,
+   "description": "Rice noodles, dry",
+   "per100": {
+    "kcal": 364,
+    "protein": 5.95,
+    "carbs": 80.18,
+    "fat": 0.56,
+    "fiber": 1.6
+   },
+   "volume": {},
+   "units": {}
+  },
+  "couscous": {
+   "fdcId": 169699,
+   "description": "Couscous, dry",
+   "per100": {
+    "kcal": 376,
+    "protein": 12.76,
+    "carbs": 77.43,
+    "fat": 0.64,
+    "fiber": 5
+   },
+   "volume": {
+    "cup": 173
+   },
+   "units": {}
+  },
+  "bulgur": {
+   "fdcId": 170688,
+   "description": "Bulgur, dry",
+   "per100": {
+    "kcal": 342,
+    "protein": 12.29,
+    "carbs": 75.87,
+    "fat": 1.33,
+    "fiber": 12.5
+   },
+   "volume": {
+    "cup": 140
+   },
+   "units": {}
+  },
+  "quinoa": {
+   "fdcId": 168874,
+   "description": "Quinoa, uncooked",
+   "per100": {
+    "kcal": 368,
+    "protein": 14.12,
+    "carbs": 64.16,
+    "fat": 6.07,
+    "fiber": 7
+   },
+   "volume": {
+    "cup": 170
+   },
+   "units": {}
+  },
+  "bread": {
+   "fdcId": 174924,
+   "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+   "per100": {
+    "kcal": 266,
+    "protein": 8.85,
+    "carbs": 49.42,
+    "fat": 3.33,
+    "fiber": 2.7
+   },
+   "volume": {
+    "cup": 45
+   },
+   "units": {
+    "slice": 29
+   }
+  },
+  "breadcrumb": {
+   "fdcId": 174928,
+   "description": "Bread, crumbs, dry, grated, plain",
+   "per100": {
+    "kcal": 395,
+    "protein": 13.35,
+    "carbs": 71.98,
+    "fat": 5.3,
+    "fiber": 4.5
+   },
+   "volume": {
+    "cup": 108
+   },
+   "units": {}
+  },
+  "pita bread": {
+   "fdcId": 174915,
+   "description": "Bread, pita, white, enriched",
+   "per100": {
+    "kcal": 275,
+    "protein": 9.1,
+    "carbs": 55.7,
+    "fat": 1.2,
+    "fiber": 2.2
+   },
+   "volume": {},
+   "units": {
+    "large": 60,
+    "small": 28
+   }
+  },
+  "tortilla": {
+   "fdcId": 175037,
+   "description": "Tortillas, ready-to-bake or -fry, flour, refrigerated",
+   "per100": {
+    "kcal": 306,
+    "protein": 8.2,
+    "carbs": 49.38,
+    "fat": 7.99,
+    "fiber": 3.5
+   },
+   "volume": {},
+   "units": {
+    "medium": 30
+   }
+  },
+  "puff pastry": {
+   "fdcId": 172790,
+   "description": "Puff pastry, frozen, ready-to-bake",
+   "per100": {
+    "kcal": 551,
+    "protein": 7.3,
+    "carbs": 45.1,
+    "fat": 38.1,
+    "fiber": 1.5
+   },
+   "volume": {},
+   "units": {}
+  },
+  "shortcrust pastry": {
+   "fdcId": 175024,
+   "description": "Pie crust, standard-type, frozen, ready-to-bake, enriched",
+   "per100": {
+    "kcal": 457,
+    "protein": 6.16,
+    "carbs": 48.62,
+    "fat": 26.07,
+    "fiber": 2.5
+   },
+   "volume": {},
+   "units": {
+    "piece": 18
+   }
+  },
+  "digestive biscuit": {
+   "fdcId": 174957,
+   "description": "Cookies, graham crackers, plain or honey (includes cinnamon)",
+   "per100": {
+    "kcal": 430,
+    "protein": 6.69,
+    "carbs": 77.66,
+    "fat": 10.6,
+    "fiber": 3.4
+   },
+   "volume": {
+    "cup": 84
+   },
+   "units": {
+    "large": 14
+   }
+  },
+  "chickpea": {
+   "fdcId": 173800,
+   "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+   "per100": {
+    "kcal": 139,
+    "protein": 7.05,
+    "carbs": 22.53,
+    "fat": 2.77,
+    "fiber": 6.4
+   },
+   "volume": {},
+   "units": {}
+  },
+  "kidney bean": {
+   "fdcId": 174285,
+   "description": "Beans, kidney, red, mature seeds, canned, drained solids",
+   "per100": {
+    "kcal": 124,
+    "protein": 7.98,
+    "carbs": 21.49,
+    "fat": 1.05,
+    "fiber": 5.5
+   },
+   "volume": {},
+   "units": {}
+  },
+  "black bean": {
+   "fdcId": 175238,
+   "description": "Beans, black, mature seeds, canned, low sodium",
+   "per100": {
+    "kcal": 91,
+    "protein": 6.03,
+    "carbs": 16.55,
+    "fat": 0.29,
+    "fiber": 6.9
+   },
+   "volume": {
+    "cup": 240
+   },
+   "units": {}
+  },
+  "cannellini bean": {
+   "fdcId": 175204,
+   "description": "Beans, white, mature seeds, canned",
+   "per100": {
+    "kcal": 114,
+    "protein": 7.26,
+    "carbs": 21.2,
+    "fat": 0.29,
+    "fiber": 4.8
+   },
+   "volume": {
+    "cup": 262
+   },
+   "units": {}
+  },
+  "butter bean": {
+   "fdcId": 174254,
+   "description": "Lima beans, large, mature seeds, canned",
+   "per100": {
+    "kcal": 79,
+    "protein": 4.93,
+    "carbs": 14.91,
+    "fat": 0.17,
+    "fiber": 4.8
+   },
+   "volume": {
+    "cup": 241
+   },
+   "units": {}
+  },
+  "dried white bean": {
+   "fdcId": 175202,
+   "description": "Beans, white, mature seeds, raw",
+   "per100": {
+    "kcal": 333,
+    "protein": 23.36,
+    "carbs": 60.27,
+    "fat": 0.85,
+    "fiber": 15.2
+   },
+   "volume": {
+    "cup": 202,
+    "tbsp": 12.6
+   },
+   "units": {}
+  },
+  "lentil": {
+   "fdcId": 172420,
+   "description": "Lentils, raw",
+   "per100": {
+    "kcal": 352,
+    "protein": 24.63,
+    "carbs": 63.35,
+    "fat": 1.06,
+    "fiber": 10.7
+   },
+   "volume": {
+    "cup": 192,
+    "tbsp": 12
+   },
+   "units": {}
+  },
+  "red lentil": {
+   "fdcId": 174284,
+   "description": "Lentils, pink or red, raw",
+   "per100": {
+    "kcal": 358,
+    "protein": 23.91,
+    "carbs": 63.1,
+    "fat": 2.17,
+    "fiber": 10.8
+   },
+   "volume": {
+    "cup": 192
+   },
+   "units": {}
+  },
+  "tofu": {
+   "fdcId": 172475,
+   "description": "Tofu, raw, firm, prepared with calcium sulfate",
+   "per100": {
+    "kcal": 144,
+    "protein": 17.27,
+    "carbs": 2.78,
+    "fat": 8.72,
+    "fiber": 2.3
+   },
+   "volume": {
+    "cup": 252
+   },
+   "units": {}
+  },
+  "almond": {
+   "fdcId": 170567,
+   "description": "Nuts, almonds",
+   "per100": {
+    "kcal": 579,
+    "protein": 21.15,
+    "carbs": 21.55,
+    "fat": 49.93,
+    "fiber": 12.5
+   },
+   "volume": {
+    "cup": 143
+   },
+   "units": {}
+  },
+  "ground almond": {
+   "fdcId": 170567,
+   "description": "Nuts, almonds",
+   "per100": {
+    "kcal": 579,
+    "protein": 21.15,
+    "carbs": 21.55,
+    "fat": 49.93,
+    "fiber": 12.5
+   },
+   "volume": {
+    "cup": 143
+   },
+   "units": {}
+  },
+  "walnut": {
+   "fdcId": 170187,
+   "description": "Nuts, walnuts, english",
+   "per100": {
+    "kcal": 654,
+    "protein": 15.23,
+    "carbs": 13.71,
+    "fat": 65.21,
+    "fiber": 6.7
+   },
+   "volume": {
+    "cup": 117
+   },
+   "units": {}
+  },
+  "peanut": {
+   "fdcId": 172430,
+   "description": "Peanuts, all types, raw",
+   "per100": {
+    "kcal": 567,
+    "protein": 25.8,
+    "carbs": 16.13,
+    "fat": 49.24,
+    "fiber": 8.5
+   },
+   "volume": {
+    "cup": 146
+   },
+   "units": {}
+  },
+  "peanut butter": {
+   "fdcId": 172470,
+   "description": "Peanut butter, smooth style, without salt",
+   "per100": {
+    "kcal": 598,
+    "protein": 22.21,
+    "carbs": 22.31,
+    "fat": 51.36,
+    "fiber": 5
+   },
+   "volume": {
+    "cup": 258,
+    "tbsp": 16
+   },
+   "units": {}
+  },
+  "cashew": {
+   "fdcId": 170162,
+   "description": "Nuts, cashew nuts, raw",
+   "per100": {
+    "kcal": 553,
+    "protein": 18.22,
+    "carbs": 30.19,
+    "fat": 43.85,
+    "fiber": 3.3
+   },
+   "volume": {},
+   "units": {}
+  },
+  "pistachio": {
+   "fdcId": 170184,
+   "description": "Nuts, pistachio nuts, raw",
+   "per100": {
+    "kcal": 560,
+    "protein": 20.16,
+    "carbs": 27.17,
+    "fat": 45.32,
+    "fiber": 10.6
+   },
+   "volume": {
+    "cup": 123
+   },
+   "units": {}
+  },
+  "pine nut": {
+   "fdcId": 170591,
+   "description": "Nuts, pine nuts, dried",
+   "per100": {
+    "kcal": 673,
+    "protein": 13.69,
+    "carbs": 13.08,
+    "fat": 68.37,
+    "fiber": 3.7
+   },
+   "volume": {
+    "cup": 135
+   },
+   "units": {}
+  },
+  "pecan": {
+   "fdcId": 170182,
+   "description": "Nuts, pecans",
+   "per100": {
+    "kcal": 691,
+    "protein": 9.17,
+    "carbs": 13.86,
+    "fat": 71.97,
+    "fiber": 9.6
+   },
+   "volume": {
+    "cup": 109
+   },
+   "units": {}
+  },
+  "hazelnut": {
+   "fdcId": 170581,
+   "description": "Nuts, hazelnuts or filberts",
+   "per100": {
+    "kcal": 628,
+    "protein": 14.95,
+    "carbs": 16.7,
+    "fat": 60.75,
+    "fiber": 9.7
+   },
+   "volume": {
+    "cup": 115
+   },
+   "units": {}
+  },
+  "sesame seed": {
+   "fdcId": 170150,
+   "description": "Seeds, sesame seeds, whole, dried",
+   "per100": {
+    "kcal": 573,
+    "protein": 17.73,
+    "carbs": 23.45,
+    "fat": 49.67,
+    "fiber": 11.8
+   },
+   "volume": {
+    "cup": 144,
+    "tbsp": 9
+   },
+   "units": {}
+  },
+  "chicken": {
+   "fdcId": 171447,
+   "description": "Chicken, broilers or fryers, meat and skin, raw",
+   "per100": {
+    "kcal": 215,
+    "protein": 18.6,
+    "carbs": 0,
+    "fat": 15.06,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "each": 276
+   }
+  },
+  "chicken breast": {
+   "fdcId": 171077,
+   "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+   "per100": {
+    "kcal": 120,
+    "protein": 22.5,
+    "carbs": 0,
+    "fat": 2.62,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "piece": 272
+   }
+  },
+  "chicken thigh": {
+   "fdcId": 172385,
+   "description": "Chicken, broilers or fryers, thigh, meat and skin, raw",
+   "per100": {
+    "kcal": 221,
+    "protein": 16.52,
+    "carbs": 0.25,
+    "fat": 16.61,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "fillet": 193
+   }
+  },
+  "chicken leg": {
+   "fdcId": 172378,
+   "description": "Chicken, broilers or fryers, leg, meat and skin, raw",
+   "per100": {
+    "kcal": 214,
+    "protein": 16.37,
+    "carbs": 0.17,
+    "fat": 15.95,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "fillet": 344
+   }
+  },
+  "chicken wing": {
+   "fdcId": 172390,
+   "description": "Chicken, broilers or fryers, wing, meat and skin, raw",
+   "per100": {
+    "kcal": 191,
+    "protein": 17.52,
+    "carbs": 0,
+    "fat": 12.85,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "piece": 107
+   }
+  },
+  "beef": {
+   "fdcId": 171796,
+   "description": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 215,
+    "protein": 18.59,
+    "carbs": 0,
+    "fat": 15,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "minced beef": {
+   "fdcId": 174036,
+   "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+   "per100": {
+    "kcal": 254,
+    "protein": 17.17,
+    "carbs": 0,
+    "fat": 20,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "steak": {
+   "fdcId": 168728,
+   "description": "Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8\" fat, choice, raw",
+   "per100": {
+    "kcal": 214,
+    "protein": 19.92,
+    "carbs": 0,
+    "fat": 14.28,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "beef brisket": {
+   "fdcId": 168666,
+   "description": "Beef, brisket, flat half, separable lean and fat, trimmed to 1/8\" fat, all grades, raw",
+   "per100": {
+    "kcal": 277,
+    "protein": 17.94,
+    "carbs": 0,
+    "fat": 22.18,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "fillet": 452
+   }
+  },
+  "pork": {
+   "fdcId": 167818,
+   "description": "Pork, fresh, loin, whole, separable lean and fat, raw",
+   "per100": {
+    "kcal": 198,
+    "protein": 19.74,
+    "carbs": 0,
+    "fat": 12.58,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "fillet": 117
+   }
+  },
+  "minced pork": {
+   "fdcId": 167902,
+   "description": "Pork, fresh, ground, raw",
+   "per100": {
+    "kcal": 263,
+    "protein": 16.88,
+    "carbs": 0,
+    "fat": 21.19,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "pork chop": {
+   "fdcId": 168238,
+   "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, raw",
+   "per100": {
+    "kcal": 170,
+    "protein": 20.71,
+    "carbs": 0,
+    "fat": 9.03,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "fillet": 199
+   }
+  },
+  "pork shoulder": {
+   "fdcId": 167843,
+   "description": "Pork, fresh, shoulder, whole, separable lean and fat, raw",
+   "per100": {
+    "kcal": 236,
+    "protein": 17.18,
+    "carbs": 0,
+    "fat": 17.99,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "pork belly": {
+   "fdcId": 167812,
+   "description": "Pork, fresh, belly, raw",
+   "per100": {
+    "kcal": 518,
+    "protein": 9.34,
+    "carbs": 0,
+    "fat": 53.01,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "lamb": {
+   "fdcId": 172488,
+   "description": "Lamb, leg, sirloin half, separable lean and fat, trimmed to 1/4\" fat, choice, raw",
+   "per100": {
+    "kcal": 272,
+    "protein": 16.94,
+    "carbs": 0,
+    "fat": 22.11,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "minced lamb": {
+   "fdcId": 174370,
+   "description": "Lamb, ground, raw",
+   "per100": {
+    "kcal": 282,
+    "protein": 16.56,
+    "carbs": 0,
+    "fat": 23.41,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "bacon": {
+   "fdcId": 168277,
+   "description": "Pork, cured, bacon, unprepared",
+   "per100": {
+    "kcal": 393,
+    "protein": 13.66,
+    "carbs": 0,
+    "fat": 37.13,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "slice": 28
+   }
+  },
+  "ham": {
+   "fdcId": 173864,
+   "description": "Ham, sliced, regular (approximately 11% fat)",
+   "per100": {
+    "kcal": 164,
+    "protein": 16.6,
+    "carbs": 3.63,
+    "fat": 8.8,
+    "fiber": 1.3
+   },
+   "volume": {},
+   "units": {
+    "slice": 28
+   }
+  },
+  "sausage": {
+   "fdcId": 172934,
+   "description": "Pork sausage, link/patty, unprepared",
+   "per100": {
+    "kcal": 288,
+    "protein": 15.39,
+    "carbs": 0.93,
+    "fat": 24.8,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "piece": 25
+   }
+  },
+  "chorizo": {
+   "fdcId": 173859,
+   "description": "Sausage, pork, chorizo, link or ground, raw",
+   "per100": {
+    "kcal": 296,
+    "protein": 13.63,
+    "carbs": 3.78,
+    "fat": 25.1,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "piece": 60
+   }
+  },
+  "turkey": {
+   "fdcId": 171081,
+   "description": "Turkey, whole, meat and skin, raw",
+   "per100": {
+    "kcal": 144,
+    "protein": 21.64,
+    "carbs": 0.14,
+    "fat": 5.64,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "duck": {
+   "fdcId": 172410,
+   "description": "Duck, domesticated, meat only, raw",
+   "per100": {
+    "kcal": 135,
+    "protein": 18.28,
+    "carbs": 0.94,
+    "fat": 5.95,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "each": 137
+   }
+  },
+  "salmon": {
+   "fdcId": 175167,
+   "description": "Fish, salmon, Atlantic, farmed, raw",
+   "per100": {
+    "kcal": 208,
+    "protein": 20.42,
+    "carbs": 0,
+    "fat": 13.42,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "fillet": 396
+   }
+  },
+  "cod": {
+   "fdcId": 171955,
+   "description": "Fish, cod, Atlantic, raw",
+   "per100": {
+    "kcal": 82,
+    "protein": 17.81,
+    "carbs": 0,
+    "fat": 0.67,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "fillet": 231
+   }
+  },
+  "salt cod": {
+   "fdcId": 174190,
+   "description": "Fish, cod, Atlantic, dried and salted",
+   "per100": {
+    "kcal": 290,
+    "protein": 62.82,
+    "carbs": 0,
+    "fat": 2.37,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "piece": 80
+   }
+  },
+  "white fish": {
+   "fdcId": 171955,
+   "description": "Fish, cod, Atlantic, raw",
+   "per100": {
+    "kcal": 82,
+    "protein": 17.81,
+    "carbs": 0,
+    "fat": 0.67,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {
+    "fillet": 231
+   }
+  },
+  "smoked haddock": {
+   "fdcId": 174199,
+   "description": "Fish, haddock, smoked",
+   "per100": {
+    "kcal": 116,
+    "protein": 25.23,
+    "carbs": 0,
+    "fat": 0.96,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "tuna": {
+   "fdcId": 173709,
+   "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+   "per100": {
+    "kcal": 86,
+    "protein": 19.44,
+    "carbs": 0,
+    "fat": 0.96,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 154
+   },
+   "units": {}
+  },
+  "prawn": {
+   "fdcId": 175179,
+   "description": "Crustaceans, shrimp, raw",
+   "per100": {
+    "kcal": 85,
+    "protein": 20.1,
+    "carbs": 0,
+    "fat": 0.51,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "squid": {
+   "fdcId": 174223,
+   "description": "Mollusks, squid, mixed species, raw",
+   "per100": {
+    "kcal": 92,
+    "protein": 15.58,
+    "carbs": 3.08,
+    "fat": 1.38,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "mussel": {
+   "fdcId": 174216,
+   "description": "Mollusks, mussel, blue, raw",
+   "per100": {
+    "kcal": 86,
+    "protein": 11.9,
+    "carbs": 3.69,
+    "fat": 2.24,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 150
+   },
+   "units": {
+    "large": 20,
+    "medium": 16,
+    "small": 10
+   }
+  },
+  "clam": {
+   "fdcId": 174214,
+   "description": "Mollusks, clam, mixed species, raw",
+   "per100": {
+    "kcal": 86,
+    "protein": 14.67,
+    "carbs": 3.57,
+    "fat": 0.96,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 227
+   },
+   "units": {
+    "large": 20,
+    "medium": 14.5,
+    "small": 9
+   }
+  },
+  "anchovy": {
+   "fdcId": 174183,
+   "description": "Fish, anchovy, european, canned in oil, drained solids",
+   "per100": {
+    "kcal": 210,
+    "protein": 28.89,
+    "carbs": 0,
+    "fat": 9.71,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "sardine": {
+   "fdcId": 175139,
+   "description": "Fish, sardine, Atlantic, canned in oil, drained solids with bone",
+   "per100": {
+    "kcal": 208,
+    "protein": 24.62,
+    "carbs": 0,
+    "fat": 11.45,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 149
+   },
+   "units": {
+    "small": 12
+   }
+  },
+  "water": {
+   "fdcId": 173647,
+   "description": "Beverages, water, tap, drinking",
+   "per100": {
+    "kcal": 0,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "chicken stock": {
+   "fdcId": 172884,
+   "description": "Soup, stock, chicken, home-prepared",
+   "per100": {
+    "kcal": 36,
+    "protein": 2.52,
+    "carbs": 3.53,
+    "fat": 1.2,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 240
+   },
+   "units": {}
+  },
+  "beef stock": {
+   "fdcId": 172883,
+   "description": "Soup, stock, beef, home-prepared",
+   "per100": {
+    "kcal": 13,
+    "protein": 1.97,
+    "carbs": 1.2,
+    "fat": 0.09,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 240
+   },
+   "units": {}
+  },
+  "vegetable stock": {
+   "fdcId": 171583,
+   "description": "Soup, vegetable broth, ready to serve",
+   "per100": {
+    "kcal": 5,
+    "protein": 0.24,
+    "carbs": 0.93,
+    "fat": 0.07,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 221
+   },
+   "units": {}
+  },
+  "fish stock": {
+   "fdcId": 172885,
+   "description": "Soup, stock, fish, home-prepared",
+   "per100": {
+    "kcal": 16,
+    "protein": 2.26,
+    "carbs": 0,
+    "fat": 0.81,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 233
+   },
+   "units": {}
+  },
+  "stock cube": {
+   "fdcId": 171613,
+   "description": "Soup, bouillon cubes and granules, low sodium, dry",
+   "per100": {
+    "kcal": 438,
+    "protein": 16.7,
+    "carbs": 64.88,
+    "fat": 13.89,
+    "fiber": 0.2
+   },
+   "volume": {
+    "tsp": 2.6
+   },
+   "units": {}
+  },
+  "soy sauce": {
+   "fdcId": 174277,
+   "description": "Soy sauce made from soy and wheat (shoyu)",
+   "per100": {
+    "kcal": 53,
+    "protein": 8.14,
+    "carbs": 4.93,
+    "fat": 0.57,
+    "fiber": 0.8
+   },
+   "volume": {
+    "cup": 255,
+    "tbsp": 16,
+    "tsp": 5.3
+   },
+   "units": {}
+  },
+  "fish sauce": {
+   "fdcId": 174531,
+   "description": "Sauce, fish, ready-to-serve",
+   "per100": {
+    "kcal": 35,
+    "protein": 5.06,
+    "carbs": 3.64,
+    "fat": 0.01,
+    "fiber": 0
+   },
+   "volume": {
+    "tbsp": 18
+   },
+   "units": {}
+  },
+  "oyster sauce": {
+   "fdcId": 174529,
+   "description": "Sauce, oyster, ready-to-serve",
+   "per100": {
+    "kcal": 51,
+    "protein": 1.35,
+    "carbs": 10.92,
+    "fat": 0.25,
+    "fiber": 0.3
+   },
+   "volume": {
+    "tbsp": 18
+   },
+   "units": {}
+  },
+  "worcestershire sauce": {
+   "fdcId": 171610,
+   "description": "Sauce, worcestershire",
+   "per100": {
+    "kcal": 77,
+    "protein": 0,
+    "carbs": 19.17,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 275,
+    "tbsp": 17
+   },
+   "units": {}
+  },
+  "hot sauce": {
+   "fdcId": 174527,
+   "description": "Sauce, ready-to-serve, pepper or hot",
+   "per100": {
+    "kcal": 11,
+    "protein": 0.51,
+    "carbs": 1.75,
+    "fat": 0.37,
+    "fiber": 0.3
+   },
+   "volume": {
+    "tsp": 4.7
+   },
+   "units": {}
+  },
+  "sweet chilli sauce": {
+   "fdcId": 174066,
+   "description": "Sauce, sweet and sour, ready-to-serve",
+   "per100": {
+    "kcal": 154,
+    "protein": 0.27,
+    "carbs": 38.22,
+    "fat": 0.02,
+    "fiber": 0.1
+   },
+   "volume": {
+    "tbsp": 17.5
+   },
+   "units": {}
+  },
+  "ketchup": {
+   "fdcId": 168556,
+   "description": "Catsup",
+   "per100": {
+    "kcal": 101,
+    "protein": 1.04,
+    "carbs": 27.4,
+    "fat": 0.1,
+    "fiber": 0.3
+   },
+   "volume": {
+    "cup": 240,
+    "tbsp": 17
+   },
+   "units": {}
+  },
+  "mayonnaise": {
+   "fdcId": 171009,
+   "description": "Salad dressing, mayonnaise, regular",
+   "per100": {
+    "kcal": 680,
+    "protein": 0.96,
+    "carbs": 0.57,
+    "fat": 74.85,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 220,
+    "tbsp": 13.8
+   },
+   "units": {}
+  },
+  "mustard": {
+   "fdcId": 172234,
+   "description": "Mustard, prepared, yellow",
+   "per100": {
+    "kcal": 60,
+    "protein": 3.74,
+    "carbs": 5.83,
+    "fat": 3.34,
+    "fiber": 4
+   },
+   "volume": {
+    "cup": 249,
+    "tsp": 5
+   },
+   "units": {}
+  },
+  "dijon mustard": {
+   "fdcId": 172234,
+   "description": "Mustard, prepared, yellow",
+   "per100": {
+    "kcal": 60,
+    "protein": 3.74,
+    "carbs": 5.83,
+    "fat": 3.34,
+    "fiber": 4
+   },
+   "volume": {
+    "cup": 249,
+    "tsp": 5
+   },
+   "units": {}
+  },
+  "vinegar": {
+   "fdcId": 172237,
+   "description": "Vinegar, distilled",
+   "per100": {
+    "kcal": 18,
+    "protein": 0,
+    "carbs": 0.04,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 238,
+    "tbsp": 14.9,
+    "tsp": 5
+   },
+   "units": {}
+  },
+  "wine vinegar": {
+   "fdcId": 172240,
+   "description": "Vinegar, red wine",
+   "per100": {
+    "kcal": 19,
+    "protein": 0.04,
+    "carbs": 0.27,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 239,
+    "tbsp": 14.9,
+    "tsp": 5
+   },
+   "units": {}
+  },
+  "cider vinegar": {
+   "fdcId": 173469,
+   "description": "Vinegar, cider",
+   "per100": {
+    "kcal": 21,
+    "protein": 0,
+    "carbs": 0.93,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 239,
+    "tbsp": 14.9,
+    "tsp": 5
+   },
+   "units": {}
+  },
+  "balsamic vinegar": {
+   "fdcId": 172241,
+   "description": "Vinegar, balsamic",
+   "per100": {
+    "kcal": 88,
+    "protein": 0.49,
+    "carbs": 17.03,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 255,
+    "tbsp": 16,
+    "tsp": 5.3
+   },
+   "units": {}
+  },
+  "rice vinegar": {
+   "fdcId": 172237,
+   "description": "Vinegar, distilled",
+   "per100": {
+    "kcal": 18,
+    "protein": 0,
+    "carbs": 0.04,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 238,
+    "tbsp": 14.9,
+    "tsp": 5
+   },
+   "units": {}
+  },
+  "curry paste": {
+   "fdcId": 170924,
+   "description": "Spices, curry powder",
+   "per100": {
+    "kcal": 325,
+    "protein": 14.29,
+    "carbs": 55.83,
+    "fat": 14.01,
+    "fiber": 53.2
+   },
+   "volume": {
+    "tbsp": 6.3,
+    "tsp": 2
+   },
+   "units": {}
+  },
+  "tamarind paste": {
+   "fdcId": 167763,
+   "description": "Tamarinds, raw",
+   "per100": {
+    "kcal": 239,
+    "protein": 2.8,
+    "carbs": 62.5,
+    "fat": 0.6,
+    "fiber": 5.1
+   },
+   "volume": {
+    "cup": 120
+   },
+   "units": {
+    "each": 2
+   }
+  },
+  "harissa": {
+   "fdcId": 171319,
+   "description": "Spices, chili powder",
+   "per100": {
+    "kcal": 282,
+    "protein": 13.46,
+    "carbs": 49.7,
+    "fat": 14.28,
+    "fiber": 34.8
+   },
+   "volume": {
+    "tbsp": 8,
+    "tsp": 2.7
+   },
+   "units": {}
+  },
+  "white wine": {
+   "fdcId": 174837,
+   "description": "Alcoholic beverage, wine, table, white",
+   "per100": {
+    "kcal": 82,
+    "protein": 0.07,
+    "carbs": 2.6,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "red wine": {
+   "fdcId": 173190,
+   "description": "Alcoholic beverage, wine, table, red",
+   "per100": {
+    "kcal": 85,
+    "protein": 0.07,
+    "carbs": 2.61,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "sherry": {
+   "fdcId": 175112,
+   "description": "Alcoholic beverage, wine, dessert, dry",
+   "per100": {
+    "kcal": 152,
+    "protein": 0.2,
+    "carbs": 11.67,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "brandy": {
+   "fdcId": 174815,
+   "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof",
+   "per100": {
+    "kcal": 231,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "sugar": {
+   "fdcId": 169655,
+   "description": "Sugars, granulated",
+   "per100": {
+    "kcal": 387,
+    "protein": 0,
+    "carbs": 99.98,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 200,
+    "tsp": 4.2
+   },
+   "units": {}
+  },
+  "brown sugar": {
+   "fdcId": 168833,
+   "description": "Sugars, brown",
+   "per100": {
+    "kcal": 380,
+    "protein": 0.12,
+    "carbs": 98.09,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 220,
+    "tsp": 3
+   },
+   "units": {}
+  },
+  "icing sugar": {
+   "fdcId": 169656,
+   "description": "Sugars, powdered",
+   "per100": {
+    "kcal": 389,
+    "protein": 0,
+    "carbs": 99.77,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 120,
+    "tbsp": 8,
+    "tsp": 2.5
+   },
+   "units": {}
+  },
+  "honey": {
+   "fdcId": 169640,
+   "description": "Honey",
+   "per100": {
+    "kcal": 304,
+    "protein": 0.3,
+    "carbs": 82.4,
+    "fat": 0,
+    "fiber": 0.2
+   },
+   "volume": {
+    "cup": 339,
+    "tbsp": 21
+   },
+   "units": {}
+  },
+  "maple syrup": {
+   "fdcId": 169661,
+   "description": "Syrups, maple",
+   "per100": {
+    "kcal": 260,
+    "protein": 0.04,
+    "carbs": 67.04,
+    "fat": 0.06,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 315,
+    "tbsp": 20
+   },
+   "units": {}
+  },
+  "golden syrup": {
+   "fdcId": 169578,
+   "description": "Syrups, table blends, pancake",
+   "per100": {
+    "kcal": 234,
+    "protein": 0,
+    "carbs": 61.47,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 314,
+    "tbsp": 20
+   },
+   "units": {}
+  },
+  "molasses": {
+   "fdcId": 168820,
+   "description": "Molasses",
+   "per100": {
+    "kcal": 290,
+    "protein": 0,
+    "carbs": 74.73,
+    "fat": 0.1,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 337
+   },
+   "units": {}
+  },
+  "palm sugar": {
+   "fdcId": 168833,
+   "description": "Sugars, brown",
+   "per100": {
+    "kcal": 380,
+    "protein": 0.12,
+    "carbs": 98.09,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 220,
+    "tsp": 3
+   },
+   "units": {}
+  },
+  "dark chocolate": {
+   "fdcId": 170273,
+   "description": "Chocolate, dark, 70-85% cacao solids",
+   "per100": {
+    "kcal": 598,
+    "protein": 7.79,
+    "carbs": 45.9,
+    "fat": 42.63,
+    "fiber": 10.9
+   },
+   "volume": {},
+   "units": {}
+  },
+  "milk chocolate": {
+   "fdcId": 167587,
+   "description": "Candies, milk chocolate",
+   "per100": {
+    "kcal": 535,
+    "protein": 7.65,
+    "carbs": 59.4,
+    "fat": 29.66,
+    "fiber": 3.4
+   },
+   "volume": {
+    "cup": 168
+   },
+   "units": {}
+  },
+  "cocoa powder": {
+   "fdcId": 169593,
+   "description": "Cocoa, dry powder, unsweetened",
+   "per100": {
+    "kcal": 228,
+    "protein": 19.6,
+    "carbs": 57.9,
+    "fat": 13.7,
+    "fiber": 37
+   },
+   "volume": {
+    "cup": 86,
+    "tbsp": 5.4
+   },
+   "units": {}
+  },
+  "jam": {
+   "fdcId": 169641,
+   "description": "Jams and preserves",
+   "per100": {
+    "kcal": 278,
+    "protein": 0.37,
+    "carbs": 68.86,
+    "fat": 0.07,
+    "fiber": 1.1
+   },
+   "volume": {
+    "tbsp": 20
+   },
+   "units": {}
+  },
+  "dulce de leche": {
+   "fdcId": 173461,
+   "description": "Dulce de Leche",
+   "per100": {
+    "kcal": 315,
+    "protein": 6.84,
+    "carbs": 55.35,
+    "fat": 7.35,
+    "fiber": 0
+   },
+   "volume": {
+    "tbsp": 19
+   },
+   "units": {}
+  },
+  "custard": {
+   "fdcId": 169608,
+   "description": "Puddings, vanilla, ready-to-eat",
+   "per100": {
+    "kcal": 130,
+    "protein": 1.45,
+    "carbs": 22.6,
+    "fat": 3.78,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "almond extract": {
+   "fdcId": 173471,
+   "description": "Vanilla extract",
+   "per100": {
+    "kcal": 288,
+    "protein": 0.06,
+    "carbs": 12.65,
+    "fat": 0.06,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 208,
+    "tbsp": 13,
+    "tsp": 4.2
+   },
+   "units": {}
+  },
+  "rose water": {
+   "fdcId": 173647,
+   "description": "Beverages, water, tap, drinking",
+   "per100": {
+    "kcal": 0,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "cornmeal": {
+   "fdcId": 168867,
+   "description": "Cornmeal, degermed, enriched, yellow",
+   "per100": {
+    "kcal": 370,
+    "protein": 7.11,
+    "carbs": 79.45,
+    "fat": 1.75,
+    "fiber": 3.9
+   },
+   "volume": {
+    "cup": 157
+   },
+   "units": {}
+  },
+  "filo pastry": {
+   "fdcId": 172791,
+   "description": "Phyllo dough",
+   "per100": {
+    "kcal": 299,
+    "protein": 7.1,
+    "carbs": 52.6,
+    "fat": 6,
+    "fiber": 1.9
+   },
+   "volume": {},
+   "units": {}
+  },
+  "prune": {
+   "fdcId": 168160,
+   "description": "Prunes, dehydrated (low-moisture), uncooked",
+   "per100": {
+    "kcal": 339,
+    "protein": 3.7,
+    "carbs": 89.07,
+    "fat": 0.73,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 132
+   },
+   "units": {}
+  },
+  "tahini": {
+   "fdcId": 170189,
+   "description": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",
+   "per100": {
+    "kcal": 595,
+    "protein": 17,
+    "carbs": 21.19,
+    "fat": 53.76,
+    "fiber": 9.3
+   },
+   "volume": {
+    "tbsp": 15
+   },
+   "units": {}
+  },
+  "caper": {
+   "fdcId": 172238,
+   "description": "Capers, canned",
+   "per100": {
+    "kcal": 23,
+    "protein": 2.36,
+    "carbs": 4.89,
+    "fat": 0.86,
+    "fiber": 3.2
+   },
+   "volume": {
+    "tbsp": 8.6
+   },
+   "units": {}
+  },
+  "radish": {
+   "fdcId": 169276,
+   "description": "Radishes, raw",
+   "per100": {
+    "kcal": 16,
+    "protein": 0.68,
+    "carbs": 3.4,
+    "fat": 0.1,
+    "fiber": 1.6
+   },
+   "volume": {
+    "cup": 116
+   },
+   "units": {
+    "large": 9,
+    "medium": 4.5,
+    "slice": 1,
+    "small": 2
+   }
+  },
+  "plantain": {
+   "fdcId": 168215,
+   "description": "Plantains, green, raw",
+   "per100": {
+    "kcal": 152,
+    "protein": 1.25,
+    "carbs": 36.66,
+    "fat": 0.07,
+    "fiber": 2.2
+   },
+   "volume": {},
+   "units": {}
+  },
+  "currant": {
+   "fdcId": 171724,
+   "description": "Currants, zante, dried",
+   "per100": {
+    "kcal": 290,
+    "protein": 3.43,
+    "carbs": 76.98,
+    "fat": 0.22,
+    "fiber": 4.4
+   },
+   "volume": {
+    "cup": 144
+   },
+   "units": {}
+  },
+  "apricot": {
+   "fdcId": 171697,
+   "description": "Apricots, raw",
+   "per100": {
+    "kcal": 48,
+    "protein": 1.4,
+    "carbs": 11.12,
+    "fat": 0.39,
+    "fiber": 2
+   },
+   "volume": {
+    "cup": 155
+   },
+   "units": {}
+  },
+  "beer": {
+   "fdcId": 168746,
+   "description": "Alcoholic beverage, beer, regular, all",
+   "per100": {
+    "kcal": 43,
+    "protein": 0.46,
+    "carbs": 3.55,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "sake": {
+   "fdcId": 167723,
+   "description": "Alcoholic beverage, rice (sake)",
+   "per100": {
+    "kcal": 134,
+    "protein": 0.5,
+    "carbs": 5,
+    "fat": 0,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "tapioca": {
+   "fdcId": 169717,
+   "description": "Tapioca, pearl, dry",
+   "per100": {
+    "kcal": 358,
+    "protein": 0.19,
+    "carbs": 88.69,
+    "fat": 0.02,
+    "fiber": 0.9
+   },
+   "volume": {
+    "cup": 152
+   },
+   "units": {}
+  },
+  "pickle": {
+   "fdcId": 168558,
+   "description": "Pickles, cucumber, dill or kosher dill",
+   "per100": {
+    "kcal": 12,
+    "protein": 0.5,
+    "carbs": 2.41,
+    "fat": 0.3,
+    "fiber": 1
+   },
+   "volume": {
+    "cup": 143
+   },
+   "units": {
+    "small": 35,
+    "slice": 7,
+    "large": 135
+   }
+  },
+  "fig": {
+   "fdcId": 173021,
+   "description": "Figs, raw",
+   "per100": {
+    "kcal": 74,
+    "protein": 0.75,
+    "carbs": 19.18,
+    "fat": 0.3,
+    "fiber": 2.9
+   },
+   "volume": {},
+   "units": {
+    "large": 64,
+    "medium": 50,
+    "small": 40
+   }
+  },
+  "brie": {
+   "fdcId": 172177,
+   "description": "Cheese, brie",
+   "per100": {
+    "kcal": 334,
+    "protein": 20.75,
+    "carbs": 0.45,
+    "fat": 27.68,
+    "fiber": 0
+   },
+   "volume": {
+    "cup": 144
+   },
+   "units": {}
+  },
+  "cassava": {
+   "fdcId": 169985,
+   "description": "Cassava, raw",
+   "per100": {
+    "kcal": 160,
+    "protein": 1.36,
+    "carbs": 38.06,
+    "fat": 0.28,
+    "fiber": 1.8
+   },
+   "volume": {
+    "cup": 206
+   },
+   "units": {}
+  },
+  "buckwheat": {
+   "fdcId": 170286,
+   "description": "Buckwheat",
+   "per100": {
+    "kcal": 343,
+    "protein": 13.25,
+    "carbs": 71.5,
+    "fat": 3.4,
+    "fiber": 10
+   },
+   "volume": {
+    "cup": 170
+   },
+   "units": {}
+  },
+  "chicken liver": {
+   "fdcId": 171060,
+   "description": "Chicken, liver, all classes, raw",
+   "per100": {
+    "kcal": 119,
+    "protein": 16.92,
+    "carbs": 0.73,
+    "fat": 4.83,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  },
+  "hummus": {
+   "fdcId": 174289,
+   "description": "Hummus, commercial",
+   "per100": {
+    "kcal": 237,
+    "protein": 7.78,
+    "carbs": 15,
+    "fat": 17.82,
+    "fiber": 5.5
+   },
+   "volume": {
+    "cup": 246,
+    "tbsp": 15
+   },
+   "units": {}
+  },
+  "bbq sauce": {
+   "fdcId": 171829,
+   "description": "Sauce, barbecue, KC MASTERPIECE, original",
+   "per100": {
+    "kcal": 160,
+    "protein": 1,
+    "carbs": 37.92,
+    "fat": 0.52,
+    "fiber": 1.4
+   },
+   "volume": {
+    "cup": 276,
+    "tbsp": 18
+   },
+   "units": {}
+  },
+  "burger bun": {
+   "fdcId": 172796,
+   "description": "Rolls, hamburger or hotdog, plain",
+   "per100": {
+    "kcal": 279,
+    "protein": 9.77,
+    "carbs": 50.12,
+    "fat": 3.91,
+    "fiber": 1.8
+   },
+   "volume": {},
+   "units": {}
+  },
+  "chicken drumstick": {
+   "fdcId": 172373,
+   "description": "Chicken, broilers or fryers, drumstick, meat and skin, raw",
+   "per100": {
+    "kcal": 161,
+    "protein": 18.08,
+    "carbs": 0.11,
+    "fat": 9.2,
+    "fiber": 0
+   },
+   "volume": {},
+   "units": {}
+  }
+ },
+ "aliases": {
+  "garlic clove": "garlic",
+  "minced garlic": "garlic",
+  "garlic paste": "garlic",
+  "ginger paste": "ginger",
+  "kosher salt": "salt",
+  "sea salt": "salt",
+  "celery salt": "salt",
+  "pepper": "black pepper",
+  "ground black pepper": "black pepper",
+  "cayenne pepper": "cayenne",
+  "smoked paprika": "paprika",
+  "ground cumin": "cumin",
+  "cumin seed": "cumin",
+  "ground coriander": "coriander seed",
+  "coriander leaf": "coriander",
+  "cilantro": "coriander",
+  "ground cinnamon": "cinnamon",
+  "cinnamon stick": "cinnamon",
+  "ground nutmeg": "nutmeg",
+  "ground allspice": "allspice",
+  "ground cardomom": "cardamom",
+  "ground cardamom": "cardamom",
+  "cardamom pod": "cardamom",
+  "ground turmeric": "turmeric",
+  "ground clove": "clove",
+  "chilli powder": "chili powder",
+  "red pepper flake": "chili powder",
+  "chilli flake": "chili powder",
+  "garam masala": "curry powder",
+  "oregano": "dried oregano",
+  "star anise": "fennel seed",
+  "basil leaf": "basil",
+  "parsley leaf": "parsley",
+  "mint leaf": "mint",
+  "lemongrass stalk": "lemongrass",
+  "vanilla": "vanilla extract",
+  "vanilla pod": "vanilla extract",
+  "vanilla sugar": "sugar",
+  "bicarbonate of soda": "baking soda",
+  "instant yeast": "yeast",
+  "dried yeast": "yeast",
+  "starch": "cornstarch",
+  "cornflour": "cornstarch",
+  "extra virgin olive oil": "olive oil",
+  "oil": "vegetable oil",
+  "rapeseed oil": "canola oil",
+  "ground nut oil": "peanut oil",
+  "groundnut oil": "peanut oil",
+  "sesame seed oil": "sesame oil",
+  "salted butter": "butter",
+  "melted butter": "butter",
+  "beaten egg": "egg",
+  "free-range egg": "egg",
+  "whole milk": "milk",
+  "double cream": "heavy cream",
+  "whipping cream": "heavy cream",
+  "cream": "heavy cream",
+  "natural yogurt": "yogurt",
+  "plain yogurt": "yogurt",
+  "cheddar cheese": "cheddar",
+  "cheese": "cheddar",
+  "parmesan cheese": "parmesan",
+  "parmigiano-reggiano": "parmesan",
+  "feta cheese": "feta",
+  "mozzarella cheese": "mozzarella",
+  "red onions": "red onion",
+  "chopped onion": "onion",
+  "spring onions": "spring onion",
+  "scallion": "spring onion",
+  "green onion": "spring onion",
+  "challot": "shallot",
+  "new potato": "potato",
+  "russet potato": "potato",
+  "baby potato": "potato",
+  "tinned tomato": "canned tomato",
+  "tinned tomatos": "canned tomato",
+  "chopped tomato": "canned tomato",
+  "plum tomato": "canned tomato",
+  "red chili": "red chilli",
+  "chilli": "red chilli",
+  "birds-eye chilli": "red chilli",
+  "scotch bonnet": "red chilli",
+  "green chili": "green chilli",
+  "red bell pepper": "red pepper",
+  "green bell pepper": "green pepper",
+  "egg plant": "aubergine",
+  "eggplant": "aubergine",
+  "zucchini": "courgette",
+  "white cabbage": "cabbage",
+  "iceberg lettuce": "lettuce",
+  "arugula": "rocket",
+  "frozen pea": "pea",
+  "sweet corn": "sweetcorn",
+  "corn": "sweetcorn",
+  "squash": "butternut squash",
+  "shiitake mushroom": "shiitake mushroom",
+  "chestnut mushroom": "mushroom",
+  "lemons": "lemon",
+  "apples": "apple",
+  "lemon peel": "lemon zest",
+  "orange zest": "lemon zest",
+  "plain flour": "flour",
+  "all purpose flour": "flour",
+  "all-purpose flour": "flour",
+  "strong white bread flour": "bread flour",
+  "self raising flour": "self-raising flour",
+  "basmati rice": "rice",
+  "jasmine rice": "rice",
+  "long grain rice": "rice",
+  "paella rice": "arborio rice",
+  "risotto rice": "arborio rice",
+  "sticky rice": "glutinous rice",
+  "rolled oat": "oat",
+  "spaghetti": "pasta",
+  "macaroni": "pasta",
+  "penne": "pasta",
+  "penne rigate": "pasta",
+  "linguine": "pasta",
+  "fettuccine": "pasta",
+  "tagliatelle": "pasta",
+  "lasagne": "pasta",
+  "lasagne sheet": "pasta",
+  "noodle": "egg noodle",
+  "baguette": "bread",
+  "crusty bread": "bread",
+  "white bread": "bread",
+  "bread crumb": "breadcrumb",
+  "panko": "breadcrumb",
+  "chickpeas": "chickpea",
+  "black beans": "black bean",
+  "brown lentil": "lentil",
+  "green lentil": "lentil",
+  "ground almonds": "ground almond",
+  "flaked almond": "almond",
+  "pecan nut": "pecan",
+  "chicken breasts": "chicken breast",
+  "chicken thighs": "chicken thigh",
+  "chicken legs": "chicken leg",
+  "chicken wings": "chicken wing",
+  "whole chicken": "chicken",
+  "ground beef": "minced beef",
+  "beef mince": "minced beef",
+  "beef fillet": "steak",
+  "sirloin steak": "steak",
+  "rib eye steak": "steak",
+  "stewing beef": "beef",
+  "beef shin": "beef",
+  "ground pork": "minced pork",
+  "pork mince": "minced pork",
+  "lamb mince": "minced lamb",
+  "lamb leg": "lamb",
+  "lamb shoulder": "lamb",
+  "smoked bacon": "bacon",
+  "pancetta": "bacon",
+  "italian sausage": "sausage",
+  "raw king prawn": "prawn",
+  "king prawn": "prawn",
+  "tiger prawn": "prawn",
+  "shrimp": "prawn",
+  "salmon fillet": "salmon",
+  "cod fillet": "cod",
+  "white fish fillet": "white fish",
+  "chicken stock cube": "stock cube",
+  "vegetable stock cube": "stock cube",
+  "beef stock cube": "stock cube",
+  "chicken broth": "chicken stock",
+  "beef broth": "beef stock",
+  "vegetable broth": "vegetable stock",
+  "warm water": "water",
+  "cold water": "water",
+  "boiling water": "water",
+  "hot water": "water",
+  "ice water": "water",
+  "dark soy sauce": "soy sauce",
+  "light soy sauce": "soy sauce",
+  "hotsauce": "hot sauce",
+  "tabasco sauce": "hot sauce",
+  "tomato ketchup": "ketchup",
+  "english mustard": "mustard",
+  "wholegrain mustard": "dijon mustard",
+  "white vinegar": "vinegar",
+  "red wine vinegar": "wine vinegar",
+  "white wine vinegar": "wine vinegar",
+  "sherry vinegar": "wine vinegar",
+  "apple cider vinegar": "cider vinegar",
+  "thai red curry paste": "curry paste",
+  "thai green curry paste": "curry paste",
+  "harissa spice": "harissa",
+  "dry white wine": "white wine",
+  "dry sherry": "sherry",
+  "caster sugar": "sugar",
+  "golden caster sugar": "sugar",
+  "granulated sugar": "sugar",
+  "white sugar": "sugar",
+  "muscovado sugar": "brown sugar",
+  "dark brown sugar": "brown sugar",
+  "dark brown soft sugar": "brown sugar",
+  "light brown soft sugar": "brown sugar",
+  "powdered sugar": "icing sugar",
+  "clear honey": "honey",
+  "black treacle": "molasses",
+  "treacle": "molasses",
+  "dark chocolate chip": "dark chocolate",
+  "milk chocolate chip": "milk chocolate",
+  "chocolate chip": "dark chocolate",
+  "cocoa": "cocoa powder",
+  "orange blossom water": "rose water",
+  "strawberry jam": "jam",
+  "apricot jam": "jam",
+  "cornmeal flour": "cornmeal",
+  "polenta": "cornmeal",
+  "maize flour": "cornmeal",
+  "filo pastry sheet": "filo pastry",
+  "phyllo dough": "filo pastry",
+  "dried prune": "prune",
+  "tahini paste": "tahini",
+  "daikon radish": "radish",
+  "daikon": "radish",
+  "green plantain": "plantain",
+  "dried currant": "currant",
+  "mirin": "sake",
+  "dill pickle": "pickle",
+  "gherkin": "pickle",
+  "coconut flake": "desiccated coconut",
+  "natural yoghurt": "yogurt",
+  "yoghurt": "yogurt",
+  "greek yoghurt": "greek yogurt",
+  "cilantro leaf": "coriander",
+  "turmeric powder": "turmeric",
+  "galangal": "ginger",
+  "cashew nut": "cashew",
+  "anchovy fillet": "anchovy",
+  "fish fillet": "white fish",
+  "lamb loin chop": "lamb",
+  "lamb chop": "lamb",
+  "pork belly slice": "pork belly",
+  "corn on the cob": "sweetcorn",
+  "fennel bulb": "fennel",
+  "pak choi": "bok choy",
+  "egg wash": "egg",
+  "goose fat": "lard",
+  "almond essence": "almond extract",
+  "dark rum": "brandy",
+  "rum": "brandy",
+  "peppercorn": "black pepper",
+  "black peppercorn": "black pepper",
+  "all-purpose seasoning": "salt",
+  "chinese five spice powder": "cinnamon",
+  "five spice powder": "cinnamon",
+  "caraway seed": "fennel seed",
+  "mustard powder": "mustard seed",
+  "kaffir lime leaf": "bay leaf",
+  "makrut lime leaf": "bay leaf",
+  "lime leaf": "bay leaf",
+  "chilli sauce": "hot sauce",
+  "barbeque sauce": "bbq sauce",
+  "barbecue sauce": "bbq sauce",
+  "sesame seed burger bun": "burger bun",
+  "hamburger bun": "burger bun",
+  "lamb stock": "beef stock",
+  "red pepper paste": "tomato paste",
+  "codfish bulljaw": "salt cod",
+  "grits": "cornmeal",
+  "whole wheat": "wholemeal flour",
+  "chicken drumsticks": "chicken drumstick",
+  "drumstick": "chicken drumstick",
+  "haddock": "cod",
+  "pecorino": "parmesan",
+  "pork tenderloin": "pork",
+  "pork back rib": "pork",
+  "pork rib": "pork",
+  "duck leg": "duck",
+  "duck breast": "duck",
+  "plain chocolate": "dark chocolate",
+  "dried cranberry": "raisin",
+  "mozzarella ball": "mozzarella",
+  "rice wine": "sake",
+  "cooking wine": "white wine",
+  "garlic bulb": "garlic",
+  "pineapple chunk": "pineapple",
+  "frozen seafood mix": "prawn",
+  "goat meat": "lamb",
+  "oxtail": "beef",
+  "beef cube": "beef",
+  "charlotte potato": "potato",
+  "maris piper potato": "potato",
+  "clotted cream": "heavy cream"
+ }
+}
