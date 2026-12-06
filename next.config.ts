@@ -1,15 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // PGlite ships WebAssembly + data files that must be loaded from node_modules.
+  serverExternalPackages: ["@electric-sql/pglite"],
   images: {
     unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "www.themealdb.com",
-      },
-    ],
+    remotePatterns: [{ protocol: "https", hostname: "www.themealdb.com" }],
   },
 };
 

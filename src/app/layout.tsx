@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GourmetGo - Premium Recipes",
-  description: "Discover the best recipes for every occasion.",
+  title: "GourmetGo · Your food plan, cooked or nearby",
+  description:
+    "A personal diet plan that tells you what to cook or where to eat nearby, with real nutrition.",
 };
 
 import { Toaster } from "@/components/ui/sonner";
