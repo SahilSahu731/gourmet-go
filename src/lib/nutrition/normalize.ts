@@ -53,10 +53,13 @@ export function basicNormalize(name: string): string {
     .trim();
 }
 
+/** Words ending in -is that are already singular (most "-is" food words are plurals: idlis, biryanis). */
+const SINGULAR_IS = new Set(["clafoutis", "pastis", "anis", "basis", "iris", "chassis"]);
+
 /** Very small English singulariser, good enough for ingredient names. */
 export function singular(word: string): string {
   if (word.length <= 3) return word;
-  if (/(ss|us|is)$/.test(word)) return word;
+  if (/(ss|us)$/.test(word) || SINGULAR_IS.has(word)) return word;
   if (word.endsWith("llies")) return word.slice(0, -2); // chillies → chilli
   if (word.endsWith("ies")) return `${word.slice(0, -3)}y`;
   if (/(tomato|potato|mango)es$/.test(word)) return word.slice(0, -2);
