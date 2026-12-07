@@ -56,3 +56,19 @@ describe("computeTargets", () => {
     }
   });
 });
+
+describe("bmi", () => {
+  it("computes value and band", async () => {
+    const { bmi } = await import("../targets");
+    expect(bmi(178, 75)).toEqual({ value: 23.7, band: "Healthy range" });
+    expect(bmi(160, 80).band).toBe("Obese range");
+  });
+});
+
+describe("weeklyChangeKg", () => {
+  it("turns a daily deficit into kg per week", async () => {
+    const { weeklyChangeKg } = await import("../targets");
+    expect(weeklyChangeKg(2000, 2550)).toBe(-0.5);
+    expect(weeklyChangeKg(2500, 2500)).toBe(0);
+  });
+});

@@ -129,16 +129,23 @@ export function scoreRecipe(
   return { score, portion };
 }
 
-export function pickRecipe(
+export interface RankedRecipe {
+  recipe: PlannerRecipe;
+  portion: number;
+  /** Lower is better. */
+  score: number;
+}
+
+/** Every recipe that fits this slot and diet, best first. */
+export function rankRecipes(
   input: PlannerInput,
   slot: Slot,
   slotKcal: number,
   slotProtein: number,
   exclude: Set<number>,
-  random: () => number,
-): { recipe: PlannerRecipe; portion: number } | null {
+): RankedRecipe[] {
   const diets = new Set(allowedDiets(input.dietType));
-  const scored = input.recipes
+  return input.recipes
     .filter(
       (r) =>
         diets.has(r.diet) &&
@@ -158,6 +165,17 @@ export function pickRecipe(
       ),
     }))
     .sort((a, b) => a.score - b.score);
+}
+
+export function pickRecipe(
+  input: PlannerInput,
+  slot: Slot,
+  slotKcal: number,
+  slotProtein: number,
+  exclude: Set<number>,
+  random: () => number,
+): { recipe: PlannerRecipe; portion: number } | null {
+  const scored = rankRecipes(input, slot, slotKcal, slotProtein, exclude);
   if (!scored.length) return null;
   // Pick randomly among the best few so plans vary day to day.
   const top = scored.slice(0, Math.min(6, scored.length));

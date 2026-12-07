@@ -4,10 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { signIn, signUp } from "@/lib/auth-client";
+import { btn, field, link } from "@/lib/ui";
 
 type Mode = "sign-in" | "sign-up";
 
@@ -16,6 +14,8 @@ function safeNext(next: string | null, fallback: string) {
   if (next && next.startsWith("/") && !next.startsWith("//")) return next;
   return fallback;
 }
+
+const label = "block px-1 type-subhead font-medium";
 
 export default function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
@@ -55,37 +55,38 @@ export default function AuthForm({ mode }: { mode: Mode }) {
   }`;
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-white/10 bg-zinc-950/80 p-8 shadow-2xl backdrop-blur-xl">
-      <h1 className="text-3xl font-bold tracking-tight text-white">
+    <div className="w-full">
+      <h1 className="text-center type-title1">
         {isSignUp ? "Create your account" : "Welcome back"}
       </h1>
-      <p className="mt-2 text-sm text-zinc-400">
+      <p className="mt-2 text-center type-callout text-muted-foreground">
         {isSignUp
           ? "Get a personal food plan in about a minute."
           : "Sign in to see today's plan."}
       </p>
 
-      <form onSubmit={onSubmit} className="mt-8 space-y-5">
+      <form onSubmit={onSubmit} className="mt-8 space-y-4">
         {isSignUp && (
-          <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" name="name" autoComplete="name" placeholder="Alex" />
+          <div className="space-y-1.5">
+            <label htmlFor="name" className={label}>Name</label>
+            <input id="name" name="name" autoComplete="name" placeholder="Alex" className={field} />
           </div>
         )}
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input
+        <div className="space-y-1.5">
+          <label htmlFor="email" className={label}>Email</label>
+          <input
             id="email"
             name="email"
             type="email"
             required
             autoComplete="email"
             placeholder="you@example.com"
+            className={field}
           />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="password">Password</Label>
-          <Input
+        <div className="space-y-1.5">
+          <label htmlFor="password" className={label}>Password</label>
+          <input
             id="password"
             name="password"
             type="password"
@@ -93,33 +94,30 @@ export default function AuthForm({ mode }: { mode: Mode }) {
             minLength={8}
             autoComplete={isSignUp ? "new-password" : "current-password"}
             placeholder="At least 8 characters"
+            className={field}
           />
         </div>
 
         {error && (
           <p
             role="alert"
-            className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400"
+            className="rounded-xl bg-destructive/10 px-4 py-3 type-subhead text-destructive"
           >
             {error}
           </p>
         )}
 
-        <Button
-          type="submit"
-          disabled={pending}
-          className="h-12 w-full rounded-full bg-orange-500 text-base font-semibold text-white hover:bg-orange-600"
-        >
-          {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        <button type="submit" disabled={pending} className={`${btn("primary", "lg")} mt-2 w-full`}>
+          {pending && <Loader2 className="animate-spin" />}
           {isSignUp ? "Create account" : "Sign in"}
-        </Button>
+        </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-zinc-400">
+      <p className="mt-6 text-center type-subhead text-muted-foreground">
         {isSignUp ? "Already have an account? " : "New here? "}
         <Link
           href={switchHref}
-          className="font-medium text-orange-400 hover:text-orange-300"
+          className={link}
         >
           {isSignUp ? "Sign in" : "Create an account"}
         </Link>

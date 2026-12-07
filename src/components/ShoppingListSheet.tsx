@@ -1,30 +1,15 @@
 "use client";
 
-import { useShoppingStore } from "@/store/useShoppingStore";
-import {
-  Copy,
-  Plus,
-  ShoppingBasket,
-  Trash2,
-  CheckCircle2,
-  Circle,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, Copy, Plus, ShoppingBasket, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { useShoppingStore } from "@/store/useShoppingStore";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { btn, field, groupedList } from "@/lib/ui";
 
 export default function ShoppingListSheet() {
-  const { items, addItem, toggleItem, removeItem, clearCompleted } =
-    useShoppingStore();
+  const { items, addItem, toggleItem, removeItem, clearCompleted } = useShoppingStore();
   const [newItem, setNewItem] = useState("");
   const [mounted, setMounted] = useState(false);
 
@@ -36,140 +21,129 @@ export default function ShoppingListSheet() {
   const handleAddItem = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newItem.trim()) return;
-
     addItem({ name: newItem.trim() });
     setNewItem("");
-    toast.success("Item added to shopping list");
   };
 
   const copyToClipboard = () => {
     const listText = items
-      .map(
-        (i) =>
-          `${i.completed ? "[x]" : "[ ]"} ${i.name} ${i.measure ? `(${i.measure})` : ""}`,
-      )
+      .map((i) => `${i.completed ? "[x]" : "[ ]"} ${i.name} ${i.measure ? `(${i.measure})` : ""}`)
       .join("\n");
     navigator.clipboard.writeText(listText);
-    toast.success("List copied to clipboard");
+    toast.success("List copied");
   };
 
   const activeCount = items.filter((i) => !i.completed).length;
 
   return (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative text-zinc-400 hover:bg-white/10 hover:text-white rounded-full"
-        >
-          <ShoppingBasket className="h-5 w-5" />
-          {mounted && activeCount > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white ring-2 ring-black">
-              {activeCount}
-            </span>
-          )}
-        </Button>
+      <SheetTrigger
+        aria-label={`Shopping list${mounted && activeCount ? `, ${activeCount} items` : ""}`}
+        className={`${btn("ghost", "iconSm")} relative`}
+      >
+        <ShoppingBasket />
+        {mounted && activeCount > 0 && (
+          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold tabular-nums text-primary-foreground">
+            {activeCount}
+          </span>
+        )}
       </SheetTrigger>
-      <SheetContent className="w-full sm:max-w-md border-l border-white/10 bg-zinc-950 text-white flex flex-col h-full">
-        <SheetHeader className="mb-6">
-          <SheetTitle className="text-2xl font-bold text-white flex items-center justify-between">
-            <span>Shopping List</span>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={copyToClipboard}
-              title="Copy List"
-            >
-              <Copy className="h-4 w-4 text-zinc-400 hover:text-white" />
-            </Button>
-          </SheetTitle>
+      <SheetContent className="flex h-full w-full flex-col gap-0 border-l-0 bg-background p-0 sm:max-w-md">
+        <SheetHeader className="flex-row items-center justify-between gap-3 px-5 pb-4 pt-6 pr-14">
+          <div>
+            <SheetTitle className="type-title2">Shopping list</SheetTitle>
+            <SheetDescription className="type-footnote">
+              {mounted && items.length > 0
+                ? `${activeCount} to buy · ${items.length - activeCount} done`
+                : "Add ingredients from any recipe."}
+            </SheetDescription>
+          </div>
+          {mounted && items.length > 0 && (
+            <button type="button" onClick={copyToClipboard} aria-label="Copy list" className={btn("ghost", "iconSm")}>
+              <Copy />
+            </button>
+          )}
         </SheetHeader>
 
-        <form onSubmit={handleAddItem} className="flex gap-2 mb-6">
-          <Input
+        <form onSubmit={handleAddItem} className="flex gap-2 px-5 pb-4">
+          <input
             value={newItem}
             onChange={(e) => setNewItem(e.target.value)}
-            placeholder="Add item (e.g. Milk)"
-            className="bg-zinc-900 border-zinc-800 focus-visible:ring-orange-500"
+            placeholder="Add an item, e.g. Milk"
+            aria-label="New item"
+            className={field}
           />
-          <Button
-            type="submit"
-            size="icon"
-            className="bg-orange-500 hover:bg-orange-600"
-          >
-            <Plus className="h-4 w-4" />
-          </Button>
+          <button type="submit" aria-label="Add item" className={btn("primary", "icon")} disabled={!newItem.trim()}>
+            <Plus strokeWidth={2.5} />
+          </button>
         </form>
 
-        {mounted ? (
-          <div className="flex-1 overflow-y-auto -mr-6 pr-6">
-            {items.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-40 text-zinc-500 text-center">
-                <ShoppingBasket className="h-12 w-12 mb-4 opacity-20" />
-                <p>Your list is empty.</p>
-                <p className="text-sm">Add ingredients from recipes!</p>
+        <div className="flex-1 overflow-y-auto px-5 pb-6">
+          {mounted &&
+            (items.length === 0 ? (
+              <div className="flex h-48 flex-col items-center justify-center text-center">
+                <ShoppingBasket className="size-10 text-muted-foreground/60" strokeWidth={1.5} />
+                <p className="mt-3 type-headline">Your list is empty</p>
+                <p className="mt-1 type-subhead text-muted-foreground">
+                  Tap + next to an ingredient on any recipe.
+                </p>
               </div>
             ) : (
-              <ul className="space-y-2">
-                <AnimatePresence>
+              <ul className={groupedList} style={{ ["--row-inset" as string]: "3.25rem" }}>
+                <AnimatePresence initial={false}>
                   {items.map((item) => (
                     <motion.li
                       key={item.id}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="group flex items-center justify-between rounded-lg border border-white/5 bg-zinc-900/50 p-3 transition-colors hover:bg-zinc-900"
+                      layout
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="group flex items-center gap-3 py-2.5 pl-4 pr-2"
                     >
-                      <div className="flex items-center gap-3 overflow-hidden">
-                        <button
-                          onClick={() => toggleItem(item.id)}
-                          className="shrink-0 text-zinc-400 hover:text-orange-500 transition-colors"
-                        >
-                          {item.completed ? (
-                            <CheckCircle2 className="h-5 w-5 text-green-500" />
-                          ) : (
-                            <Circle className="h-5 w-5" />
-                          )}
-                        </button>
-                        <div className="flex flex-col min-w-0">
-                          <span
-                            className={`truncate font-medium transition-all ${item.completed ? "text-zinc-600 line-through" : "text-zinc-200"}`}
-                          >
-                            {item.name}
-                          </span>
-                          {item.measure && (
-                            <span className="text-xs text-zinc-500 truncate">
-                              {item.measure}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => removeItem(item.id)}
-                        className="opacity-0 group-hover:opacity-100 h-8 w-8 text-zinc-500 hover:text-red-500 hover:bg-red-500/10"
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={item.completed}
+                        aria-label={item.name}
+                        onClick={() => toggleItem(item.id)}
+                        className={`flex size-[22px] shrink-0 items-center justify-center rounded-full transition-colors ${
+                          item.completed ? "bg-primary text-primary-foreground" : "ring-[1.5px] ring-inset ring-muted-foreground/50"
+                        }`}
                       >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                        {item.completed && <Check className="size-3.5" strokeWidth={3} />}
+                      </button>
+                      <div className="min-w-0 flex-1">
+                        <div
+                          className={`truncate type-callout transition-colors ${
+                            item.completed ? "text-muted-foreground line-through" : ""
+                          }`}
+                        >
+                          {item.name}
+                        </div>
+                        {item.measure && (
+                          <div className="truncate type-footnote text-muted-foreground">{item.measure}</div>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => removeItem(item.id)}
+                        aria-label={`Remove ${item.name}`}
+                        className={`${btn("ghost", "iconSm")} hover:text-destructive sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100`}
+                      >
+                        <Trash2 />
+                      </button>
                     </motion.li>
                   ))}
                 </AnimatePresence>
               </ul>
-            )}
-          </div>
-        ) : null}
+            ))}
+        </div>
 
-        {items.some((i) => i.completed) && (
-          <div className="mt-4 pt-4 border-t border-white/10">
-            <Button
-              variant="outline"
-              className="w-full border-zinc-800 text-zinc-400 hover:bg-zinc-900 hover:text-white"
-              onClick={clearCompleted}
-            >
-              Clear Completed
-            </Button>
+        {mounted && items.some((i) => i.completed) && (
+          <div className="border-t border-border/70 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <button type="button" onClick={clearCompleted} className={`${btn("secondary", "md")} w-full`}>
+              Clear completed
+            </button>
           </div>
         )}
       </SheetContent>

@@ -2,21 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ChefHat,
-  Info,
-  PlayCircle,
-  Plus,
-  Users,
-} from "lucide-react";
+import { ChevronLeft, Clock, Flame, Info, Plus, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ShareButton from "@/components/ShareButton";
-import AddToShoppingListButton from "@/components/AddToShoppingListButton";
+import CookSteps from "@/components/recipes/CookSteps";
+import IngredientChecklist from "@/components/recipes/IngredientChecklist";
 import RecipeCard from "@/components/recipes/RecipeCard";
 import DietBadge from "@/components/recipes/DietBadge";
 import { getRecipe, getRelatedRecipes, instructionSteps } from "@/lib/recipes";
 import { getProfile, getSession } from "@/lib/session";
+import { btn, page } from "@/lib/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const recipe = await getRecipe(Number((await params).id));
@@ -47,101 +42,167 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
   const pageUrl = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}/recipes/${recipe.id}`;
 
   const macros = [
-    { label: "Calories", value: Math.round(recipe.kcal), unit: "kcal", target: profile?.targetKcal },
-    { label: "Protein", value: Math.round(recipe.protein), unit: "g", target: profile?.targetProtein },
-    { label: "Carbs", value: Math.round(recipe.carbs), unit: "g", target: profile?.targetCarbs },
-    { label: "Fat", value: Math.round(recipe.fat), unit: "g", target: profile?.targetFat },
+    { label: "Calories", value: Math.round(recipe.kcal), unit: "kcal", target: profile?.targetKcal, color: "var(--energy)" },
+    { label: "Protein", value: Math.round(recipe.protein), unit: "g", target: profile?.targetProtein, color: "var(--protein)" },
+    { label: "Carbs", value: Math.round(recipe.carbs), unit: "g", target: profile?.targetCarbs, color: "var(--carbs)" },
+    { label: "Fat", value: Math.round(recipe.fat), unit: "g", target: profile?.targetFat, color: "var(--fat)" },
   ];
+  const eyebrow = [recipe.category, recipe.cuisine].filter(Boolean).join(" · ");
+
+  const heroChip =
+    "inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-medium tabular-nums backdrop-blur-md ring-1 ring-inset ring-white/12";
 
   return (
     <main className="min-h-screen pb-24">
-      <Navbar />
+      <Navbar backdrop={false} />
 
-      <div className="relative h-[60vh] min-h-[420px] w-full overflow-hidden">
-        {recipe.image && (
-          <Image
-            src={recipe.image}
-            alt={recipe.name}
-            fill
-            priority
-            className="object-cover brightness-50"
-          />
-        )}
-        <div className="absolute inset-0 bg-linear-to-t from-black via-black/30 to-black/40" />
-        <div className="absolute inset-x-0 bottom-0">
-          <div className="container mx-auto max-w-6xl px-4 pb-10">
+      {/* ---------- Immersive photo header ---------- */}
+      <section className="relative isolate -mt-(--nav-h) flex min-h-[78svh] items-end overflow-hidden pt-[calc(var(--nav-h)+2rem)] sm:min-h-[82svh]">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          {recipe.image && (
+            <Image
+              src={recipe.image}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="hero-zoom object-cover"
+            />
+          )}
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,#000_2%,rgb(0_0_0/0.7)_35%,rgb(0_0_0/0.15)_70%,rgb(0_0_0/0.55)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.75),transparent_65%)]" />
+          <div className="grain absolute inset-0" />
+        </div>
+
+        <div className={`${page.wide} grid w-full items-end gap-8 pb-10 sm:pb-14 lg:grid-cols-[1fr_340px]`}>
+          <div>
             <Link
               href="/recipes"
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm text-white backdrop-blur-md hover:bg-white/20"
+              className="rise inline-flex items-center gap-1 rounded-full bg-black/50 py-1.5 pl-2 pr-4 type-subhead backdrop-blur-md ring-1 ring-inset ring-white/12 transition-colors hover:bg-black/70"
             >
-              <ArrowLeft className="h-4 w-4" /> All recipes
+              <ChevronLeft className="size-4" /> All recipes
             </Link>
-            <div className="flex flex-wrap items-center gap-2">
-              {recipe.category && (
-                <span className="rounded-full bg-orange-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                  {recipe.category}
-                </span>
-              )}
-              {recipe.cuisine && (
-                <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs text-white">
-                  {recipe.cuisine}
-                </span>
-              )}
-              <DietBadge diet={recipe.diet} />
-            </div>
-            <h1 className="mt-4 max-w-4xl text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
+            {eyebrow && (
+              <p className="rise mt-6 type-eyebrow text-tint" style={{ animationDelay: "40ms" }}>
+                {eyebrow}
+              </p>
+            )}
+            <h1
+              className="rise mt-3 max-w-4xl type-display text-balance [text-shadow:0_4px_40px_rgb(0_0_0/0.6)]"
+              style={{ animationDelay: "80ms" }}
+            >
               {recipe.name}
             </h1>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="rise mt-5 flex flex-wrap items-center gap-2" style={{ animationDelay: "120ms" }}>
+              <span className={heroChip}>
+                <Flame className="size-4 text-tint" aria-hidden />
+                {approx && "≈"}
+                {Math.round(recipe.kcal)} kcal
+              </span>
+              <span className={heroChip}>
+                <span className="size-2 rounded-full bg-protein" aria-hidden /> {Math.round(recipe.protein)} g protein
+              </span>
+              {recipe.minutes && (
+                <span className={heroChip}>
+                  <Clock className="size-4 text-muted-foreground" aria-hidden /> {recipe.minutes} min
+                </span>
+              )}
+              <span className={heroChip}>
+                <Users className="size-4 text-muted-foreground" aria-hidden /> Serves {recipe.servings}
+              </span>
+              <DietBadge diet={recipe.diet} />
+            </div>
+            <div className="rise mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: "160ms" }}>
               {session ? (
-                <Link
-                  href={`/log?recipe=${recipe.id}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
-                >
-                  <Plus className="h-4 w-4" /> I ate this
+                <Link href={`/log?recipe=${recipe.id}`} className={btn("primary", "lg")}>
+                  <Plus strokeWidth={2.5} /> I ate this
                 </Link>
               ) : (
-                <Link
-                  href={`/sign-up?next=/recipes/${recipe.id}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
-                >
+                <Link href={`/sign-up?next=/recipes/${recipe.id}`} className={btn("primary", "lg")}>
                   See how this fits your goals
                 </Link>
               )}
               <ShareButton title={recipe.name} url={pageUrl} />
             </div>
           </div>
-        </div>
-      </div>
 
-      <div className="container mx-auto mt-12 grid max-w-6xl gap-12 px-4 lg:grid-cols-[1fr_360px]">
-        <div className="space-y-12">
-          <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-bold">
-              <ChefHat className="h-6 w-6 text-orange-500" /> Method
+          {/* Nutrition card floating over the photo */}
+          <div
+            className="rise rounded-[26px] border border-white/12 bg-black/55 p-5 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
+            style={{ animationDelay: "220ms" }}
+          >
+            <p className="type-eyebrow text-muted-foreground">Per serving</p>
+            <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-4">
+              {macros.map((m) => {
+                const pct = m.target ? Math.min(100, (m.value / m.target) * 100) : null;
+                return (
+                  <div key={m.label}>
+                    <div className="flex items-center gap-1.5 type-caption font-semibold uppercase tracking-wide text-muted-foreground">
+                      <span className="size-2 rounded-full" style={{ background: m.color }} aria-hidden />
+                      {m.label}
+                    </div>
+                    <div className="mt-1 font-display text-[26px] font-bold leading-none tracking-[-0.03em] tabular-nums">
+                      {approx && "≈"}
+                      {m.value}
+                      <span className="ml-1 text-sm font-medium tracking-normal text-muted-foreground">{m.unit}</span>
+                    </div>
+                    {pct !== null && m.target ? (
+                      <>
+                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
+                          <div className="bar-progress h-full rounded-full" style={{ width: `${pct}%`, background: m.color }} />
+                        </div>
+                        <div className="mt-1 type-caption tabular-nums text-muted-foreground">
+                          {Math.round((m.value / m.target) * 100)}% of your day
+                        </div>
+                      </>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-4 flex gap-2 border-t border-white/10 pt-3.5 type-caption text-muted-foreground">
+              <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+              USDA data for {Math.round(recipe.nutritionCoverage * 100)}% of ingredients. A guide, not medical advice.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Ingredients + method ---------- */}
+      <div className={`${page.wide} mt-8 grid gap-12 lg:grid-cols-[380px_1fr] lg:gap-16`}>
+        <aside className="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:self-start" aria-labelledby="ingredients">
+          <p className="type-eyebrow text-tint">Shopping & prep</p>
+          <h2 id="ingredients" className="mt-2 type-title1">
+            Ingredients
+          </h2>
+          <p className="mt-1.5 mb-5 type-subhead text-muted-foreground">
+            Tap to tick off, or <span className="text-tint">+</span> to add to your shopping list.
+          </p>
+          <IngredientChecklist
+            items={recipe.ingredients.map((i) => ({ position: i.position, name: i.name, measure: i.measure, grams: i.grams }))}
+          />
+        </aside>
+
+        <div className="min-w-0 space-y-14">
+          <section aria-labelledby="method">
+            <p className="type-eyebrow text-tint">Let&apos;s cook</p>
+            <h2 id="method" className="mt-2 type-title1">
+              Method
             </h2>
+            <p className="mt-1.5 mb-6 type-subhead text-muted-foreground">Tap a step when it&apos;s done.</p>
             {steps.length ? (
-              <ol className="space-y-6">
-                {steps.map((step, i) => (
-                  <li key={i} className="flex gap-5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900 font-bold text-orange-500">
-                      {i + 1}
-                    </span>
-                    <p className="pt-1.5 text-lg leading-relaxed text-zinc-300">{step}</p>
-                  </li>
-                ))}
-              </ol>
+              <CookSteps steps={steps} />
             ) : (
-              <p className="text-zinc-400">No written method for this recipe.</p>
+              <p className="type-body text-muted-foreground">No written method for this recipe.</p>
             )}
           </section>
 
           {video && (
-            <section>
-              <h2 className="mb-6 flex items-center gap-3 text-2xl font-bold">
-                <PlayCircle className="h-6 w-6 text-red-500" /> Watch it made
+            <section aria-labelledby="video">
+              <h2 id="video" className="type-title2">
+                Watch it made
               </h2>
-              <div className="aspect-video overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
+              <div className="mt-5 aspect-video overflow-hidden rounded-[24px] border border-white/10 bg-fill">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${video}`}
                   title={`${recipe.name} video`}
@@ -154,79 +215,19 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
             </section>
           )}
         </div>
-
-        <aside className="space-y-8">
-          <section className="rounded-3xl border border-white/10 bg-zinc-900/60 p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold">Per serving</h2>
-              <span className="inline-flex items-center gap-1 text-sm text-zinc-400">
-                <Users className="h-4 w-4" /> serves ≈{recipe.servings}
-              </span>
-            </div>
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              {macros.map((m) => (
-                <div key={m.label} className="rounded-2xl bg-white/5 p-4">
-                  <div className="text-2xl font-black text-white">
-                    {approx && "≈"}
-                    {m.value}
-                    <span className="ml-1 text-sm font-medium text-zinc-400">{m.unit}</span>
-                  </div>
-                  <div className="text-xs uppercase tracking-wider text-zinc-500">{m.label}</div>
-                  {m.target ? (
-                    <div className="mt-2">
-                      <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                        <div
-                          className="h-full rounded-full bg-orange-500"
-                          style={{ width: `${Math.min(100, (m.value / m.target) * 100)}%` }}
-                        />
-                      </div>
-                      <div className="mt-1 text-[11px] text-zinc-400">
-                        {Math.round((m.value / m.target) * 100)}% of your day
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 flex gap-2 text-xs leading-relaxed text-zinc-500">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Calculated from USDA data for {Math.round(recipe.nutritionCoverage * 100)}% of the
-              ingredients. Servings are estimated. Treat these numbers as a guide, not medical
-              advice.
-            </p>
-          </section>
-
-          <section className="rounded-3xl border border-white/10 bg-zinc-900/60 p-6">
-            <h2 className="text-lg font-bold">
-              Ingredients{" "}
-              <span className="text-sm font-normal text-zinc-500">({recipe.ingredients.length})</span>
-            </h2>
-            <ul className="mt-4 divide-y divide-white/5">
-              {recipe.ingredients.map((ing) => (
-                <li key={ing.position} className="flex items-center justify-between gap-3 py-3">
-                  <div className="min-w-0">
-                    <div className="truncate font-medium text-zinc-200">{ing.name}</div>
-                    <div className="text-xs text-zinc-500">
-                      {ing.measure}
-                      {ing.grams !== null && ing.grams > 0 && !/\dg\b/i.test(ing.measure) && (
-                        <span> · ≈{Math.round(ing.grams)} g</span>
-                      )}
-                    </div>
-                  </div>
-                  <AddToShoppingListButton ingredient={ing.name} measure={ing.measure} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        </aside>
       </div>
 
       {related.length > 0 && (
-        <section className="container mx-auto mt-20 max-w-6xl px-4">
-          <h2 className="mb-6 text-2xl font-bold">More {recipe.category?.toLowerCase()}</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((r) => (
-              <RecipeCard key={r.id} recipe={r} />
+        <section className={`${page.wide} mt-24`} aria-labelledby="related">
+          <p className="type-eyebrow text-tint">Keep exploring</p>
+          <h2 id="related" className="mt-2 type-title1">
+            More {recipe.category?.toLowerCase()} dishes
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {related.map((r, i) => (
+              <div key={r.id} className="stagger" style={{ ["--i" as string]: i }}>
+                <RecipeCard recipe={r} />
+              </div>
             ))}
           </div>
         </section>

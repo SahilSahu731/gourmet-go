@@ -26,7 +26,7 @@ export interface IngredientTable {
 }
 
 /** Foods whose amount barely matters (seasoning) when we can't quantify it. */
-const NEGLIGIBLE = new Set([
+export const NEGLIGIBLE = new Set([
   "salt",
   "black pepper",
   "white pepper",

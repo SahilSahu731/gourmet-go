@@ -12,9 +12,6 @@ export const profileSchema = z.object({
   dietType: z.enum(["any", "pescatarian", "vegetarian", "vegan"]),
   cookPreference: z.enum(["mostly_cook", "mix", "mostly_eat_out"]),
   mealsPerDay: z.coerce.number().int().min(3).max(4),
-  lat: z.coerce.number().min(-90).max(90).nullable().optional(),
-  lng: z.coerce.number().min(-180).max(180).nullable().optional(),
-  localityName: z.string().trim().max(120).nullable().optional(),
 });
 
 export type ProfileInput = z.infer<typeof profileSchema>;

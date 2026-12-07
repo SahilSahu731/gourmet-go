@@ -1,41 +1,46 @@
 # GourmetGo
 
-**A personal diet plan that tells you what to cook, or where to eat nearby, with real nutrition numbers.**
+**A meal plan built around your goal, recipes with real nutrition, and tools that turn what's in your kitchen into dinner.**
 
-You set your goal once (lose fat, eat better or build muscle) and every day you get a plan: calorie and protein
-targets split into meals, each one a recipe to cook or a nudge to eat out at a spot near you. Logging what you ate
-tracks your day *and* rates the dish, which builds an honest, local "what's actually good here" guide.
-
-It's useful from the first user: the plan, the recipes and the map of nearby food spots work with zero
-community data. Ratings and popular dishes grow as people log meals.
+You set your goal once (lose fat, eat better or build muscle). Every day you get a plan that hits your calorie and
+protein targets, a week of meals with one combined grocery list, and recipes whose numbers are computed from USDA
+data ingredient by ingredient, not guessed.
 
 ## Features
 
-- **60-second onboarding** → daily calorie & macro targets (Mifflin-St Jeor, goal-adjusted, with safety floors)
-- **Daily meal plan**: picks recipes that hit each meal's calories and protein, scales portions, respects
-  vegan / vegetarian / pescatarian diets, avoids repeats, learns from your ratings. Swap a meal, switch it to
-  "eat out", or regenerate the day.
-- **800+ recipes with real nutrition** computed from USDA data for every ingredient, including messy measures
-  like `1 1/2 cups (360 ml)`, `3 400g cans` or `juice of 2`. Each recipe shows how much of it we could quantify.
-- **Food spots near you** from OpenStreetMap on a live map; search by dish, cuisine or name; sort by best rated,
-  trending or nearest. Anyone can add a missing place.
-- **Logging**: a recipe (with portion), a dish at a place, or anything else. Dishes are created per place
-  from logs; spelling variants are merged ("chicken momo" = "Chicken Momos").
-- **Community ranking**: Bayesian ratings (one rating per person per dish per day), recent-activity
-  "trending" score, distance.
-- **Today dashboard**: calorie ring, macro bars, plan, what you ate, streak.
+- **60-second onboarding** → daily calorie & macro targets (Mifflin-St Jeor, goal-adjusted, with safety floors).
+- **Today**: a meal plan that picks recipes to hit each meal's calories and protein, scales portions, respects
+  vegan / vegetarian / pescatarian diets, avoids repeats and learns from your ratings. **Swap any meal for one
+  you choose**: best fits ranked for that slot, a search, or "surprise me", always rescaled to fit. Plan a meal
+  as "eating out" with a calorie budget, or regenerate the day. Calorie and protein rings, macro bars, streak.
+- **Week planner** (`/week`): seven days planned in order (each day avoids the ones before it), shuffle any meal,
+  and **one grocery list** with every ingredient scaled to your portions, summed across recipes and sorted by
+  aisle. Add it all to your shopping list in one tap, or copy it as text.
+- **Fridge Raid** (`/fridge`): tick what's in your kitchen and get recipes ranked by how little you'd need to buy.
+  Understands varieties and cuts ("onion" covers red onion, "chicken" covers thighs, but not chicken stock).
+  Missing ingredients go to your shopping list in one tap. Selections live in the URL, so results are shareable.
+- **Nutrition Lab** (`/lab`): paste any ingredient list and see calories, macros and fibre per serving, matched
+  line by line to USDA foods, with an energy split, the biggest calorie source and a share link. Runs entirely
+  in the browser on the same engine as the recipe pipeline.
+- **Progress** (`/progress`): 30-day calorie and protein charts against your targets, a 12-week consistency
+  heatmap, average macro split, streaks, your most-logged foods and a table view.
+- **800+ recipes with real nutrition** from TheMealDB, with cook mode, ingredient checklists and a shopping list.
+- **Profile**: targets with maintenance, deficit and expected weekly change, BMI, lifetime stats, your go-to
+  dish, tabbed goal editing with a live before/after, and a CSV export of your food diary.
+- **Logging**: a recipe (with portion and rating), a single food weighed in grams from the USDA table, or
+  anything else. The Lab can prefill a log entry.
 
 ## Tech stack
 
 | | |
 |---|---|
-| Framework | **Next.js 16** (App Router, Server Components, Server Actions, Route Handlers): full-stack, no separate server |
+| Framework | **Next.js 16** (App Router, Server Components, Server Actions): full-stack, no separate server |
 | Language | TypeScript, React 19 |
 | Database | **PostgreSQL** + **Drizzle ORM** (typed schema, SQL migrations) |
 | Auth | **Better Auth** (email + password, sessions in Postgres) |
-| UI | Tailwind CSS v4, shadcn/ui, Leaflet maps |
+| UI | Tailwind CSS v4, shadcn/ui, Framer Motion, Recharts |
 | Validation | Zod |
-| Tests | Vitest: 86 unit tests for nutrition, planner, targets, geo and ranking |
+| Tests | Vitest: 148 unit tests for nutrition, parsing, planner, targets, pantry matching, groceries and progress stats |
 
 ## How the interesting parts work
 
@@ -50,9 +55,16 @@ filters recipes by diet and slot, scales portions (½×–2×) toward each slot'
 calorie error, protein shortfall, repetition and the user's own ratings. It picks randomly among the best few so
 plans vary. Plans are written in a transaction so parallel requests never see a half-written plan.
 
-**Places** (`src/lib/places`): OpenStreetMap restaurants, cafés and fast-food spots via the Overpass API, with
-failover across servers (and detection of "200 OK" error pages), cached per ~2 km area for a week. Ranking
-combines a Bayesian average of ratings, a decaying trending score and distance.
+**Fridge Raid** (`src/lib/kitchen/pantry.ts`): each recipe's ingredients are reduced to what actually matters
+(no seasoning, no "to serve" extras, deduped). Recipes are ranked by fewest missing ingredients, then by how
+many of *your* picks they use (staples like salt and oil never make a match on their own). Unidentified
+ingredients count as missing, so "cook it now" is never a lie.
+
+**Groceries** (`src/lib/kitchen/groceries.ts`): ingredient grams × planned portion ÷ servings, summed per
+canonical ingredient across the week (repeated recipes add up), then filed into aisles.
+
+**Nutrition Lab** (`src/lib/kitchen/lab.ts`): splits free-form lines into amount and food ("2 large eggs",
+"Chicken breast, 200g", "1 can chickpeas (400g)", "pinch of salt") and runs them through the same engine.
 
 ## Getting started
 
@@ -103,42 +115,56 @@ Open http://localhost:3000, create an account and complete onboarding.
 
 ## Deploying (Vercel + Neon)
 
-1. Create a Postgres database (e.g. [Neon](https://neon.tech) or Supabase) and copy its connection string.
-2. Run migrations and the seed against it from your machine:
-   `DATABASE_URL="<your url>" npm run db:migrate && DATABASE_URL="<your url>" npm run db:seed`
-3. Import the repo in Vercel and set the environment variables: `DATABASE_URL`, `BETTER_AUTH_SECRET`,
-   `BETTER_AUTH_URL` (your site URL), `MEALDB_API_KEY`, and optionally `NEXT_PUBLIC_TILE_URL`, `OVERPASS_URLS`.
+1. Create a Postgres database on [Neon](https://neon.tech) (or Supabase) and copy the **pooled** connection string.
+2. From your machine, migrate and seed it:
+   ```bash
+   DATABASE_URL="<pooled url>" npm run db:migrate
+   DATABASE_URL="<pooled url>" npm run db:seed
+   ```
+3. Import the repo in Vercel (framework preset: Next.js, no build settings to change) and add these environment variables:
+
+   | Variable | Value |
+   |---|---|
+   | `DATABASE_URL` | the pooled connection string |
+   | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` |
+   | `BETTER_AUTH_URL` | your production URL, e.g. `https://gourmetgo.vercel.app` |
+   | `NEXT_PUBLIC_SITE_URL` | the same URL (canonical links, sitemap, social cards) |
+   | `MEALDB_API_KEY` | `1` for a demo, or your TheMealDB supporter key |
+
+4. Keep the functions next to the database. `vercel.json` pins them to `cle1` (Cleveland), which sits
+   beside Neon's `us-east-2`. If your database lives in another region, change `regions` to the nearest
+   Vercel region. Every page makes several queries, so a cross-ocean hop costs whole seconds.
+5. Deploy. Check `/`, `/lab`, sign up, finish onboarding and open `/today`.
+
+What's already handled: social share image (`/opengraph-image`), `sitemap.xml`, `robots.txt`, a web app
+manifest, security headers, redirects from retired URLs, a small connection pool on serverless, and loading
+skeletons on signed-in pages. The landing page is static and refreshes hourly.
 
 ## Data sources & licences
 
 - **Nutrition:** [USDA FoodData Central](https://fdc.nal.usda.gov/) (public domain).
 - **Recipes:** [TheMealDB](https://www.themealdb.com/). The key `1` is their *test* key for development; a
   public launch needs their supporter key (`MEALDB_API_KEY`).
-- **Places & map:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), attribution
-  shown in the app. The public OSM tile server is fine for development but not for heavy production traffic: set
-  `NEXT_PUBLIC_TILE_URL` to a tile provider (e.g. MapTiler, Stadia) before launch.
-- **Locality search:** Nominatim (rate-limited to 1 request/second, cached).
 
 ## Known limitations
 
 - Nutrition values are **estimates**, not medical advice. TheMealDB has no serving counts, so servings are
   estimated from total energy.
-- Public Overpass servers are often busy. The app fails over between servers, caches results, and falls back
-  to places already saved, but a brand-new area may need a retry.
-- Place-dish nutrition comes from the first logger's estimate (closest recipe or manual entry).
+- Grocery weights are estimates from recipe measures; round up when you shop.
 
 ## Project structure
 
 ```
 src/
-  app/            routes: today, log, recipes, explore, places, onboarding, profile, api/*
-  components/     UI (today, log, places, profile, recipes, shadcn/ui)
+  app/            routes: today, week, fridge, lab, progress, log, recipes, onboarding, profile, api/*
+  components/     UI (kitchen, progress, today, log, recipes, landing, shadcn/ui)
   db/             Drizzle schema + client
   data/           generated ingredient table, simple meals
   lib/
     nutrition/    measure parser, ingredient matching, nutrition, diet classifier
     plan/         targets, planner, plan service
-    places/       OSM parsing, ranking, places service
+    kitchen/      pantry matching, grocery aggregation, nutrition lab, data service
+    progress/     daily series, streaks, adherence
     log/          logging service, dish keys
 scripts/          migrate, seed recipes, build ingredient table
 docs/PLAN.md      product & build plan

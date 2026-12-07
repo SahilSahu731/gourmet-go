@@ -58,3 +58,15 @@ export function computeTargets(input: BodyInput, year = new Date().getFullYear()
 
   return { kcal, protein, carbs, fat, tdee: Math.round(tdee) };
 }
+
+/** Body-mass index and its WHO band. */
+export function bmi(heightCm: number, weightKg: number) {
+  const value = weightKg / (heightCm / 100) ** 2;
+  const band = value < 18.5 ? "Underweight" : value < 25 ? "Healthy range" : value < 30 ? "Overweight" : "Obese range";
+  return { value: Math.round(value * 10) / 10, band };
+}
+
+/** Expected weight change per week from a daily surplus (+) or deficit (−), ~7,700 kcal per kg. */
+export function weeklyChangeKg(targetKcal: number, tdee: number) {
+  return Math.round((((targetKcal - tdee) * 7) / 7700) * 100) / 100;
+}

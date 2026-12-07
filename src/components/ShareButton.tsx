@@ -1,93 +1,65 @@
 "use client";
 
-import {
-  Share2,
-  Link as LinkIcon,
-  Facebook,
-  Twitter,
-  Printer,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Facebook, Link as LinkIcon, Printer, Share, Twitter } from "lucide-react";
 import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { btn } from "@/lib/ui";
 
-export default function ShareButton({
-  title,
-  url,
-}: {
-  title: string;
-  url: string;
-}) {
-  const handleCopyLink = () => {
+export default function ShareButton({ title, url }: { title: string; url: string }) {
+  const copyLink = () => {
     navigator.clipboard.writeText(url);
-    toast.success("Link copied to clipboard");
+    toast.success("Link copied");
   };
 
-  const handleShare = (platform: string) => {
-    let shareUrl = "";
-    switch (platform) {
-      case "twitter":
-        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Check out this recipe: ${title}`)}&url=${encodeURIComponent(url)}`;
-        break;
-      case "facebook":
-        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-        break;
+  const openShare = (platform: "twitter" | "facebook") => {
+    const shareUrl =
+      platform === "twitter"
+        ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Check out this recipe: ${title}`)}&url=${encodeURIComponent(url)}`
+        : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+    window.open(shareUrl, "_blank", "width=600,height=400");
+  };
+
+  /** Prefer the system share sheet where the browser has one. */
+  const systemShare = async () => {
+    try {
+      await navigator.share({ title, url });
+    } catch {
+      // dismissed
     }
-    if (shareUrl) window.open(shareUrl, "_blank", "width=600,height=400");
-  };
-
-  const handlePrint = () => {
-    window.print();
   };
 
   return (
     <div className="flex items-center gap-2">
-      <Button
-        variant="outline"
-        size="icon"
-        className="rounded-full border-white/20 bg-white/5 hover:bg-white/10 text-white"
-        onClick={handlePrint}
-        title="Print Recipe"
-      >
-        <Printer className="h-4 w-4" />
-      </Button>
-
+      <button type="button" onClick={() => window.print()} aria-label="Print recipe" className={btn("secondary", "icon")}>
+        <Printer />
+      </button>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="outline"
-            size="icon"
-            className="rounded-full border-white/20 bg-white/5 hover:bg-white/10 text-white"
-          >
-            <Share2 className="h-4 w-4" />
-          </Button>
+        <DropdownMenuTrigger aria-label="Share recipe" className={btn("secondary", "icon")}>
+          <Share />
         </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="end"
-          className="bg-zinc-900 border-zinc-800 text-zinc-200"
-        >
-          <DropdownMenuItem
-            onClick={handleCopyLink}
-            className="cursor-pointer hover:bg-zinc-800 focus:bg-zinc-800"
-          >
-            <LinkIcon className="mr-2 h-4 w-4" /> Copy Link
+        <DropdownMenuContent align="end" sideOffset={8} className="w-56 rounded-xl p-1.5">
+          {typeof navigator !== "undefined" && "share" in navigator && (
+            <>
+              <DropdownMenuItem onSelect={systemShare} className="rounded-lg">
+                <Share /> Share…
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+            </>
+          )}
+          <DropdownMenuItem onSelect={copyLink} className="rounded-lg">
+            <LinkIcon /> Copy link
           </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() => handleShare("twitter")}
-            className="cursor-pointer hover:bg-zinc-800 focus:bg-zinc-800"
-          >
-            <Twitter className="mr-2 h-4 w-4" /> Share on Twitter
+          <DropdownMenuItem onSelect={() => openShare("twitter")} className="rounded-lg">
+            <Twitter /> Share on X (Twitter)
           </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() => handleShare("facebook")}
-            className="cursor-pointer hover:bg-zinc-800 focus:bg-zinc-800"
-          >
-            <Facebook className="mr-2 h-4 w-4" /> Share on Facebook
+          <DropdownMenuItem onSelect={() => openShare("facebook")} className="rounded-lg">
+            <Facebook /> Share on Facebook
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

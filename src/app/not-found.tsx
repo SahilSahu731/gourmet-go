@@ -1,68 +1,35 @@
-"use client";
-
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { ChefHat, Home } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import EmptyPlate from "@/components/food/EmptyPlate";
+import { btn } from "@/lib/ui";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-black px-4 text-center text-white selection:bg-orange-500/30 overflow-hidden relative">
-      {/* Background Orbs */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-orange-500/10 rounded-full blur-[128px] -z-10" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="relative"
-      >
-        <h2 className="text-9xl font-black text-white/5 drop-shadow-sm select-none">
-          404
-        </h2>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <ChefHat className="h-24 w-24 text-orange-500" />
-        </div>
-      </motion.div>
-
-      <motion.h3
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="mb-4 mt-8 text-3xl font-black md:text-5xl uppercase italic tracking-tight"
-      >
-        Page not found
-      </motion.h3>
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="mb-12 max-w-md text-lg text-zinc-400"
-      >
-        This page seems to have been eaten. It may have moved, or the recipe or
-        place no longer exists.
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-      >
-        <Link href="/">
-          <Button className="rounded-full bg-orange-500 px-10 py-7 text-xl font-black hover:bg-orange-600 transition-all hover:scale-105 active:scale-95 shadow-xl shadow-orange-500/25">
-            <Home className="mr-3 h-6 w-6" />
-            RETURN HOME
-          </Button>
-        </Link>
-      </motion.div>
-
-      <div className="mt-20 flex items-center gap-2 text-zinc-600">
-        <span className="h-px w-8 bg-zinc-800" />
-        <span className="text-xs font-black uppercase tracking-widest">
-          GourmetGo
-        </span>
-        <span className="h-px w-8 bg-zinc-800" />
+    <main className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 text-center">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="aurora left-1/2 top-1/3 h-[420px] w-[520px] -translate-x-1/2 bg-[#ff7a1a]/35" />
+        <div className="absolute inset-0 bg-dots opacity-70" />
+        <div className="grain absolute inset-0" />
       </div>
-    </div>
+      <div className="rise flex items-center gap-1 sm:gap-3" aria-hidden>
+        <span className="text-gradient-brand font-display text-[clamp(6rem,20vw,12rem)] font-bold leading-none tracking-[-0.06em]">4</span>
+        <EmptyPlate size={200} className="float max-sm:w-[130px]" />
+        <span className="text-gradient-brand font-display text-[clamp(6rem,20vw,12rem)] font-bold leading-none tracking-[-0.06em]">4</span>
+      </div>
+      <h1 className="rise mt-8 type-display" style={{ animationDelay: "80ms" }}>
+        Someone ate this page.
+      </h1>
+      <p className="rise mt-4 max-w-sm type-callout text-muted-foreground" style={{ animationDelay: "140ms" }}>
+        Only crumbs left. It may have moved, or the recipe or place no longer exists.
+      </p>
+      <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "200ms" }}>
+        <Link href="/recipes" className={`${btn("primary", "lg")} group`}>
+          Find something tasty <ArrowRight className="transition-transform group-hover:translate-x-1" />
+        </Link>
+        <Link href="/" className={btn("secondary", "lg")}>
+          Go home
+        </Link>
+      </div>
+    </main>
   );
 }

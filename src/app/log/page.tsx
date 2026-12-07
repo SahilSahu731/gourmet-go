@@ -1,13 +1,16 @@
 import Navbar from "@/components/Navbar";
-import LogForm from "@/components/log/LogForm";
+import PageHero from "@/components/food/PageHero";
+import { getFoodPhotos } from "@/lib/photos";
+import LogForm, { type CustomPrefill } from "@/components/log/LogForm";
 import { requireProfile } from "@/lib/session";
 import { getRecipe } from "@/lib/recipes";
-import { getPlace } from "@/lib/places/service";
 import type { Slot } from "@/db/schema";
+import { page } from "@/lib/ui";
 
 export const metadata = { title: "Log a meal · GourmetGo" };
 
 const SLOTS = new Set(["breakfast", "lunch", "dinner", "snack"]);
+const num = (v: string | undefined) => (v && Number.isFinite(Number(v)) && Number(v) >= 0 ? String(Math.round(Number(v))) : "");
 
 export default async function LogPage({
   searchParams,
@@ -16,38 +19,39 @@ export default async function LogPage({
 }) {
   const sp = await searchParams;
   const qs = new URLSearchParams(Object.entries(sp).filter((e): e is [string, string] => !!e[1]));
-  const { profile } = await requireProfile(`/log${qs.size ? `?${qs}` : ""}`);
+  await requireProfile(`/log${qs.size ? `?${qs}` : ""}`);
 
   const recipeId = Number(sp.recipe);
   const recipe = Number.isInteger(recipeId) && recipeId > 0 ? await getRecipe(recipeId) : null;
-  const place = sp.place && /^[0-9a-f-]{36}$/.test(sp.place) ? await getPlace(sp.place) : null;
+  const photos = await getFoodPhotos(10, 3);
+  // Prefilled from the Nutrition Lab: /log?name=…&kcal=…&protein=…
+  const custom: CustomPrefill | null =
+    !recipe && sp.kcal && num(sp.kcal)
+      ? { name: (sp.name ?? "").slice(0, 80), kcal: num(sp.kcal), protein: num(sp.protein), carbs: num(sp.carbs), fat: num(sp.fat) }
+      : null;
 
   return (
     <main className="min-h-screen pb-24">
-      <Navbar />
-      <div className="mx-auto max-w-xl px-4 pt-28">
-        <h1 className="text-4xl font-bold tracking-tight">Log a meal</h1>
-        <p className="mt-2 text-zinc-400">Tracks your day, and your rating helps everyone nearby.</p>
-        <div className="mt-8">
+      <Navbar backdrop={false} />
+      <PageHero
+        photos={photos}
+        width="regular"
+        eyebrow="Food diary"
+        title="What did you"
+        accent="eat?"
+        sub="Something you cooked, a single food weighed in grams, or anything else. Log it to close your rings."
+      />
+      <div className={page.regular}>
+        <div className="max-w-[720px]">
           <LogForm
-            initialMode={place ? "place" : recipe || !sp.slot ? "recipe" : "place"}
+            initialMode={custom ? "custom" : "recipe"}
             initialRecipe={
               recipe
-                ? { id: recipe.id, name: recipe.name, kcal: recipe.kcal, protein: recipe.protein, carbs: recipe.carbs, fat: recipe.fat }
+                ? { id: recipe.id, name: recipe.name, image: recipe.image, kcal: recipe.kcal, protein: recipe.protein, carbs: recipe.carbs, fat: recipe.fat }
                 : null
             }
-            initialPlace={
-              place
-                ? {
-                    id: place.id,
-                    name: place.name,
-                    dishes: place.dishes.map((d) => ({ id: d.id, name: d.name, kcal: d.kcal, protein: d.protein, count: d.count })),
-                  }
-                : null
-            }
-            initialDishId={sp.dish ?? null}
+            initialCustom={custom}
             initialSlot={sp.slot && SLOTS.has(sp.slot) ? (sp.slot as Slot) : null}
-            location={profile.lat != null && profile.lng != null ? { lat: profile.lat, lng: profile.lng } : null}
           />
         </div>
       </div>

@@ -9,9 +9,12 @@ import {
   type Profile,
 } from "@/db/schema";
 import { addDays } from "@/lib/dates";
+import { allowedDiets } from "@/lib/nutrition/diet";
 import {
   pickRecipe,
   planDay,
+  portionFor,
+  rankRecipes,
   rng,
   type PlannedMeal,
   type PlannerInput,
@@ -19,8 +22,9 @@ import {
 } from "./planner";
 
 /* Recipes change only when the seed script runs, so cache them briefly. */
-let recipeCache: { at: number; rows: PlannerRecipe[] } | null = null;
-async function plannerRecipes(): Promise<PlannerRecipe[]> {
+type CachedRecipe = PlannerRecipe & { image: string | null; minutes: number | null };
+let recipeCache: { at: number; rows: CachedRecipe[] } | null = null;
+async function plannerRecipes(): Promise<CachedRecipe[]> {
   if (recipeCache && Date.now() - recipeCache.at < 10 * 60_000) return recipeCache.rows;
   const rows = await db
     .select({
@@ -33,6 +37,8 @@ async function plannerRecipes(): Promise<PlannerRecipe[]> {
       carbs: recipe.carbs,
       fat: recipe.fat,
       nutritionCoverage: recipe.nutritionCoverage,
+      image: recipe.image,
+      minutes: recipe.minutes,
     })
     .from(recipe);
   recipeCache = { at: Date.now(), rows };
@@ -251,4 +257,84 @@ export async function getStreak(userId: string, today: string) {
     cursor = addDays(cursor, -1);
   }
   return streak;
+}
+
+/* ------------------------------------------------------------------ */
+/* Choosing a swap                                                    */
+/* ------------------------------------------------------------------ */
+
+export interface SwapOption {
+  id: number;
+  name: string;
+  image: string | null;
+  category: string | null;
+  minutes: number | null;
+  portion: number;
+  kcal: number;
+  protein: number;
+}
+
+const r10 = (n: number) => Math.round(n * 10) / 10;
+
+/**
+ * Alternatives for one planned meal: the best fits for its calories and protein, or recipes
+ * matching a search. Always respects the user's diet and scales each one to the slot.
+ */
+export async function swapOptions(p: Profile, date: string, position: number, q?: string) {
+  const { items } = await getOrCreatePlan(p, date);
+  const item = items.find((i) => i.position === position);
+  if (!item) return null;
+  const exclude = new Set(items.map((i) => i.recipeId).filter((id): id is number => id !== null));
+
+  // Everything below runs on the in-memory recipe cache: no extra round trips for search.
+  const query = q?.trim().toLowerCase().slice(0, 60);
+  let picks: { r: CachedRecipe; portion: number }[];
+  if (query && query.length >= 2) {
+    const diets = new Set(allowedDiets(p.dietType));
+    const all = await plannerRecipes();
+    picks = all
+      .filter((r) => diets.has(r.diet) && r.name.toLowerCase().includes(query))
+      .sort((a, b) => Number(!a.name.toLowerCase().startsWith(query)) - Number(!b.name.toLowerCase().startsWith(query)) || a.name.localeCompare(b.name))
+      .slice(0, 12)
+      .map((r) => ({ r, portion: portionFor(r.kcal, item.targetKcal) }));
+  } else {
+    const input = await plannerInput(p, date, 0);
+    picks = rankRecipes(input, item.slot, item.targetKcal, item.targetProtein, exclude)
+      .slice(0, 12)
+      .map((x) => ({ r: x.recipe as CachedRecipe, portion: x.portion }));
+  }
+  const options: SwapOption[] = picks.map(({ r, portion }) => ({
+    id: r.id,
+    name: r.name,
+    image: r.image,
+    category: r.category,
+    minutes: r.minutes,
+    portion,
+    kcal: Math.round(r.kcal * portion),
+    protein: Math.round(r.protein * portion),
+  }));
+  return { slot: item.slot, targetKcal: item.targetKcal, targetProtein: item.targetProtein, options };
+}
+
+/** Put a specific recipe in a planned slot, scaled to the slot's calories. */
+export async function setMealRecipe(p: Profile, date: string, position: number, recipeId: number) {
+  const { plan, items } = await getOrCreatePlan(p, date);
+  const item = items.find((i) => i.position === position);
+  if (!item) return false;
+  const [rec] = await db.select().from(recipe).where(eq(recipe.id, recipeId)).limit(1);
+  if (!rec || !allowedDiets(p.dietType).includes(rec.diet)) return false;
+  const portion = portionFor(rec.kcal, item.targetKcal);
+  await db
+    .update(mealPlanItem)
+    .set({
+      mode: "cook",
+      recipeId: rec.id,
+      portion,
+      kcal: r10(rec.kcal * portion),
+      protein: r10(rec.protein * portion),
+      carbs: r10(rec.carbs * portion),
+      fat: r10(rec.fat * portion),
+    })
+    .where(and(eq(mealPlanItem.planId, plan.id), eq(mealPlanItem.position, position)));
+  return true;
 }

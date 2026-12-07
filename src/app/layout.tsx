@@ -1,26 +1,32 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Google_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { SITE, siteUrl } from "@/lib/site";
 import TimeZoneCookie from "@/components/TimeZoneCookie";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "GourmetGo · Your food plan, cooked or nearby",
-  description:
-    "A personal diet plan that tells you what to cook or where to eat nearby, with real nutrition.",
+  metadataBase: new URL(siteUrl()),
+  title: { default: SITE.title, template: "%s" },
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: ["meal planner", "calorie calculator", "macro tracker", "recipe nutrition", "high protein recipes", "grocery list"],
+  openGraph: { type: "website", siteName: SITE.name, title: SITE.title, description: SITE.description, url: "/" },
+  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
+  appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "black-translucent" },
 };
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
 
 export default function RootLayout({
   children,
@@ -29,11 +35,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}
-      >
+      <body className={`${googleSans.variable} font-sans antialiased`}>
         {children}
-        <Toaster position="top-center" />
+        <Toaster position="top-center" theme="dark" />
         <TimeZoneCookie />
         <Analytics />
       </body>

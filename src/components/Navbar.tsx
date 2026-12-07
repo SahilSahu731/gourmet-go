@@ -3,19 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import {
-  CalendarCheck,
-  ChefHat,
-  Compass,
-  LogOut,
-  Menu,
-  Plus,
-  User,
-  UtensilsCrossed,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Activity, ArrowRight, CalendarCheck, CalendarRange, ChefHat, FlaskConical, LogOut, Plus, Refrigerator, UserRound } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,22 +13,29 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { signOut, useSession } from "@/lib/auth-client";
+import { btn } from "@/lib/ui";
+import Logo from "./Logo";
 import ShoppingListSheet from "./ShoppingListSheet";
 
-const navLinks = [
-  { name: "Today", href: "/today", icon: CalendarCheck },
-  { name: "Recipes", href: "/recipes", icon: ChefHat },
-  { name: "Explore", href: "/explore", icon: Compass },
+const sections = [
+  { name: "Today", short: "Today", href: "/today", icon: CalendarCheck, also: ["/log"] },
+  { name: "Week", short: "Week", href: "/week", icon: CalendarRange, also: [] as string[] },
+  { name: "Recipes", short: "Recipes", href: "/recipes", icon: ChefHat, also: [] as string[] },
+  { name: "Fridge Raid", short: "Fridge", href: "/fridge", icon: Refrigerator, also: [] as string[] },
+  { name: "Lab", short: "Lab", href: "/lab", icon: FlaskConical, also: [] as string[] },
+  { name: "Progress", short: "Progress", href: "/progress", icon: Activity, also: [] as string[] },
 ];
+/** Phones get five tabs; Progress and Profile live in the account menu and on Today. */
+const tabs = sections.filter((s) => s.href !== "/progress");
 
-export default function Navbar() {
+export default function Navbar({ backdrop = true }: { backdrop?: boolean } = {}) {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session, isPending } = useSession();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -52,94 +47,94 @@ export default function Navbar() {
     router.refresh();
   }
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+  const under = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (s: { href: string; also: string[] }) => under(s.href) || s.also.some(under);
+  const initial = session?.user.name?.trim()?.[0] ?? session?.user.email?.[0] ?? "";
 
   return (
-    <nav
-      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-white/10 bg-black/70 backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link href="/" className="group flex items-center gap-2">
-          <motion.div
-            whileHover={{ rotate: 180 }}
-            transition={{ duration: 0.5 }}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-orange-400 to-orange-600 text-white shadow-lg shadow-orange-500/20"
-          >
-            <UtensilsCrossed className="h-6 w-6" />
-          </motion.div>
-          <span className="text-xl font-bold tracking-tight text-white">
-            Gourmet<span className="text-orange-500">Go</span>
-          </span>
-        </Link>
-
-        {/* Desktop */}
-        <div className="hidden items-center gap-8 md:flex">
-          <div className="flex items-center gap-6">
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="group relative flex items-center gap-2 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
-                >
-                  <link.icon
-                    className={`h-4 w-4 transition-colors ${active ? "text-orange-500" : "group-hover:text-orange-400"}`}
-                  />
-                  <span className={active ? "text-white" : ""}>{link.name}</span>
-                  {active && (
-                    <motion.div
-                      layoutId="navbar-indicator"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-orange-500"
-                    />
-                  )}
-                </Link>
-              );
-            })}
+    <>
+      {backdrop && (
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] overflow-hidden">
+          <div className="absolute inset-0 bg-glow opacity-55" />
+          <div className="absolute inset-0 bg-dots opacity-60" />
+        </div>
+      )}
+      <header
+        data-navbar
+        className={`sticky top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
+          scrolled ? "material-bar shadow-[0_1px_0_var(--border)]" : "bg-transparent"
+        }`}
+      >
+        <nav className="mx-auto grid h-(--nav-h) max-w-[1200px] grid-cols-[1fr_auto] items-center gap-4 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
+          <div>
+            <Logo />
           </div>
 
-          <div className="flex items-center gap-3">
+          <ul className="hidden items-center gap-0.5 lg:flex">
+            {sections.map((s) => {
+              const active = isActive(s);
+              return (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] transition-colors ${
+                      active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {s.name}
+                    {active && (
+                      <span className="absolute inset-x-4 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-tint to-transparent" />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center justify-end gap-1.5">
             <ShoppingListSheet />
             {session ? (
               <>
-                <Button
-                  asChild
-                  className="rounded-full bg-orange-500 font-semibold text-white hover:bg-orange-600"
+                <Link href="/log" className={`${btn("inverse", "sm")} max-lg:hidden`}>
+                  <Plus strokeWidth={2.5} /> Log meal
+                </Link>
+                <Link
+                  href="/log"
+                  aria-label="Log a meal"
+                  className={`${btn("primary", "iconSm")} lg:hidden`}
                 >
-                  <Link href="/log">
-                    <Plus className="mr-1 h-4 w-4" /> Log meal
-                  </Link>
-                </Button>
+                  <Plus strokeWidth={2.5} />
+                </Link>
                 <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Account menu"
-                      className="rounded-full border border-white/10 bg-white/5 text-white hover:bg-white/10"
-                    >
-                      <span className="text-sm font-bold uppercase">
-                        {session.user.name?.[0] ?? <User className="h-4 w-4" />}
-                      </span>
-                    </Button>
+                  <DropdownMenuTrigger
+                    aria-label="Account"
+                    className="ml-1 inline-flex size-9 items-center justify-center rounded-full bg-elevated text-sm font-semibold uppercase text-foreground ring-1 ring-inset ring-border transition-colors hover:bg-[#1c1c1c]"
+                  >
+                    {initial || <UserRound className="size-4" />}
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
-                    <DropdownMenuLabel className="truncate">
-                      {session.user.email}
+                  <DropdownMenuContent
+                    align="end"
+                    sideOffset={10}
+                    className="w-60 rounded-2xl border-border bg-elevated p-1.5"
+                  >
+                    <DropdownMenuLabel className="truncate font-normal">
+                      <div className="type-subhead font-semibold">{session.user.name}</div>
+                      <div className="truncate type-footnote text-muted-foreground">{session.user.email}</div>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <Link href="/profile">
-                        <User className="mr-2 h-4 w-4" /> Profile & goals
+                    <DropdownMenuItem asChild className="rounded-xl">
+                      <Link href="/progress">
+                        <Activity /> Progress
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem onSelect={handleSignOut}>
-                      <LogOut className="mr-2 h-4 w-4" /> Sign out
+                    <DropdownMenuItem asChild className="rounded-xl">
+                      <Link href="/profile">
+                        <UserRound /> Profile & goals
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onSelect={handleSignOut} className="rounded-xl">
+                      <LogOut /> Sign out
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -149,86 +144,46 @@ export default function Navbar() {
                 <>
                   <Link
                     href="/sign-in"
-                    className="text-sm font-medium text-zinc-300 hover:text-white"
+                    className="whitespace-nowrap rounded-full px-3 py-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    Sign in
+                    Log in
                   </Link>
-                  <Button
-                    asChild
-                    className="rounded-full bg-orange-500 font-semibold text-white hover:bg-orange-600"
-                  >
-                    <Link href="/sign-up">Get my plan</Link>
-                  </Button>
+                  <Link href="/sign-up" className={`${btn("inverse", "sm")} max-sm:hidden`}>
+                    Sign up <ArrowRight />
+                  </Link>
                 </>
               )
             )}
           </div>
-        </div>
+        </nav>
+      </header>
 
-        {/* Mobile */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ShoppingListSheet />
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-white" aria-label="Open menu">
-                <Menu className="h-6 w-6" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-[300px] border-l border-white/10 bg-zinc-950/95 backdrop-blur-xl"
-            >
-              <SheetTitle className="sr-only">Menu</SheetTitle>
-              <div className="mt-10 flex flex-col gap-6 px-6">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className="flex items-center gap-4 text-lg font-medium text-zinc-300 hover:text-orange-500"
-                  >
-                    <link.icon className="h-5 w-5" />
-                    {link.name}
-                  </Link>
-                ))}
-                {session ? (
-                  <>
-                    <Link
-                      href="/log"
-                      className="flex items-center gap-4 text-lg font-medium text-orange-400"
-                    >
-                      <Plus className="h-5 w-5" /> Log meal
-                    </Link>
-                    <Link
-                      href="/profile"
-                      className="flex items-center gap-4 text-lg font-medium text-zinc-300 hover:text-orange-500"
-                    >
-                      <User className="h-5 w-5" /> Profile & goals
-                    </Link>
-                    <button
-                      onClick={handleSignOut}
-                      className="flex items-center gap-4 text-left text-lg font-medium text-zinc-500 hover:text-white"
-                    >
-                      <LogOut className="h-5 w-5" /> Sign out
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Link href="/sign-in" className="text-lg font-medium text-zinc-300">
-                      Sign in
-                    </Link>
-                    <Link
-                      href="/sign-up"
-                      className="rounded-full bg-orange-500 px-5 py-3 text-center font-semibold text-white"
-                    >
-                      Get my plan
-                    </Link>
-                  </>
-                )}
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
-      </div>
-    </nav>
+      {/* Tab bar (phones) */}
+      <nav
+        data-tabbar
+        aria-label="Sections"
+        className="material-bar fixed inset-x-0 bottom-0 z-50 shadow-[0_-1px_0_var(--border)] lg:hidden"
+      >
+        <ul className="mx-auto box-content grid h-(--tabbar-h) max-w-md grid-cols-5 pb-[env(safe-area-inset-bottom)]">
+          {tabs.map((t) => {
+            const active = isActive(t);
+            return (
+              <li key={t.href}>
+                <Link
+                  href={t.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
+                    active ? "text-tint" : "text-muted-foreground"
+                  }`}
+                >
+                  <t.icon className="size-[22px]" strokeWidth={active ? 2.2 : 1.7} />
+                  {t.short}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
   );
 }

@@ -21,9 +21,6 @@ export async function saveProfile(input: unknown): Promise<SaveProfileResult> {
   const t = computeTargets(data);
   const values = {
     ...data,
-    lat: data.lat ?? null,
-    lng: data.lng ?? null,
-    localityName: data.localityName || null,
     targetKcal: t.kcal,
     targetProtein: t.protein,
     targetCarbs: t.carbs,

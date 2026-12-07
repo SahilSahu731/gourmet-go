@@ -98,7 +98,7 @@ const UNIT_WORDS: [RegExp, Unit, number][] = [
 const OPTIONAL_HINTS =
   /\b(to taste|taste|garnish|for (serving|greasing|brushing|dusting|decoration|topping)|as (required|needed)|optional|topping|to serve|serve|to glaze|glaze|steamed|boiled)\b/;
 
-function matchUnit(word: string): [Unit, number] | null {
+export function matchUnit(word: string): [Unit, number] | null {
   for (const [re, unit, mult] of UNIT_WORDS) {
     if (re.test(word)) return [unit, mult];
   }
